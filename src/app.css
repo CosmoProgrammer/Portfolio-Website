@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* 1. Define the Theme Variables 
+  This replaces the old 'theme.extend' section.
+*/
+@theme {
+  /* Fonts */
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Custom Colors - Maps to classes like bg-background-light */
+  --color-primary: #333333;
+  
+  --color-background-light: #fcfcfc;
+  --color-background-dark: #1a1a1a;
+  
+  --color-text-light: #1a1a1a;
+  --color-text-dark: #e5e5e5;
+  
+  --color-subtext-light: #666666;
+  --color-subtext-dark: #a3a3a3;
+  
+  --color-border-light: #e5e5e5;
+  --color-border-dark: #333333;
+
+  /* Custom Widths */
+  --width-content: 680px;
+}
+
+/* 2. Dark Mode Configuration 
+  Tailwind v4 uses standard CSS variables for dark mode overrides.
+  This allows 'dark:' classes to work when the .dark class is on <html>
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 3. Custom Utilities (The Hover Animation) 
+*/
+@utility hover-underline {
+  position: relative;
+  text-decoration: none;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: currentColor;
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+}
+
+/* 4. Global Reset
+*/
+body {
+  @apply bg-background-light text-text-light transition-colors duration-300;
+}
+
+/* The 'dark' variant applies these styles when the .dark class is present 
+*/
+:root.dark body {
+  @apply bg-background-dark text-text-dark;
+}
+
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}

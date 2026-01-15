@@ -1,0 +1,584 @@
+{
+  "weekday": {
+    "0": {
+      "zone_181": 294,
+      "zone_97": 176,
+      "zone_189": 124,
+      "zone_25": 184,
+      "subway_ridership": 172,
+      "subway_transfers": 4
+    },
+    "1": {
+      "zone_181": 149,
+      "zone_97": 97,
+      "zone_189": 62,
+      "zone_25": 116,
+      "subway_ridership": 69,
+      "subway_transfers": 2
+    },
+    "2": {
+      "zone_181": 86,
+      "zone_97": 50,
+      "zone_189": 35,
+      "zone_25": 57,
+      "subway_ridership": 38,
+      "subway_transfers": 2
+    },
+    "3": {
+      "zone_181": 60,
+      "zone_97": 39,
+      "zone_189": 26,
+      "zone_25": 37,
+      "subway_ridership": 30,
+      "subway_transfers": 3
+    },
+    "4": {
+      "zone_181": 73,
+      "zone_97": 55,
+      "zone_189": 30,
+      "zone_25": 57,
+      "subway_ridership": 68,
+      "subway_transfers": 14
+    },
+    "5": {
+      "zone_181": 128,
+      "zone_97": 94,
+      "zone_189": 44,
+      "zone_25": 93,
+      "subway_ridership": 197,
+      "subway_transfers": 14
+    },
+    "6": {
+      "zone_181": 254,
+      "zone_97": 154,
+      "zone_189": 70,
+      "zone_25": 143,
+      "subway_ridership": 761,
+      "subway_transfers": 24
+    },
+    "7": {
+      "zone_181": 385,
+      "zone_97": 233,
+      "zone_189": 113,
+      "zone_25": 204,
+      "subway_ridership": 1766,
+      "subway_transfers": 52
+    },
+    "8": {
+      "zone_181": 491,
+      "zone_97": 303,
+      "zone_189": 147,
+      "zone_25": 265,
+      "subway_ridership": 2876,
+      "subway_transfers": 75
+    },
+    "9": {
+      "zone_181": 456,
+      "zone_97": 319,
+      "zone_189": 154,
+      "zone_25": 282,
+      "subway_ridership": 1749,
+      "subway_transfers": 47
+    },
+    "10": {
+      "zone_181": 430,
+      "zone_97": 290,
+      "zone_189": 142,
+      "zone_25": 262,
+      "subway_ridership": 1034,
+      "subway_transfers": 31
+    },
+    "11": {
+      "zone_181": 424,
+      "zone_97": 279,
+      "zone_189": 137,
+      "zone_25": 275,
+      "subway_ridership": 1017,
+      "subway_transfers": 27
+    },
+    "12": {
+      "zone_181": 419,
+      "zone_97": 277,
+      "zone_189": 140,
+      "zone_25": 265,
+      "subway_ridership": 1149,
+      "subway_transfers": 33
+    },
+    "13": {
+      "zone_181": 433,
+      "zone_97": 295,
+      "zone_189": 153,
+      "zone_25": 256,
+      "subway_ridership": 1327,
+      "subway_transfers": 37
+    },
+    "14": {
+      "zone_181": 481,
+      "zone_97": 318,
+      "zone_189": 159,
+      "zone_25": 277,
+      "subway_ridership": 1600,
+      "subway_transfers": 42
+    },
+    "15": {
+      "zone_181": 526,
+      "zone_97": 347,
+      "zone_189": 165,
+      "zone_25": 298,
+      "subway_ridership": 2224,
+      "subway_transfers": 50
+    },
+    "16": {
+      "zone_181": 535,
+      "zone_97": 354,
+      "zone_189": 175,
+      "zone_25": 326,
+      "subway_ridership": 2355,
+      "subway_transfers": 62
+    },
+    "17": {
+      "zone_181": 605,
+      "zone_97": 388,
+      "zone_189": 212,
+      "zone_25": 343,
+      "subway_ridership": 2642,
+      "subway_transfers": 66
+    },
+    "18": {
+      "zone_181": 700,
+      "zone_97": 483,
+      "zone_189": 263,
+      "zone_25": 391,
+      "subway_ridership": 2201,
+      "subway_transfers": 55
+    },
+    "19": {
+      "zone_181": 660,
+      "zone_97": 496,
+      "zone_189": 276,
+      "zone_25": 383,
+      "subway_ridership": 1491,
+      "subway_transfers": 38
+    },
+    "20": {
+      "zone_181": 629,
+      "zone_97": 428,
+      "zone_189": 250,
+      "zone_25": 377,
+      "subway_ridership": 1161,
+      "subway_transfers": 24
+    },
+    "21": {
+      "zone_181": 638,
+      "zone_97": 429,
+      "zone_189": 278,
+      "zone_25": 375,
+      "subway_ridership": 943,
+      "subway_transfers": 14
+    },
+    "22": {
+      "zone_181": 638,
+      "zone_97": 450,
+      "zone_189": 289,
+      "zone_25": 390,
+      "subway_ridership": 1064,
+      "subway_transfers": 7
+    },
+    "23": {
+      "zone_181": 498,
+      "zone_97": 332,
+      "zone_189": 220,
+      "zone_25": 319,
+      "subway_ridership": 485,
+      "subway_transfers": 7
+    }
+  },
+  "weekend": {
+    "0": {
+      "zone_181": 803,
+      "zone_97": 488,
+      "zone_189": 371,
+      "zone_25": 530,
+      "subway_ridership": 428,
+      "subway_transfers": 5
+    },
+    "1": {
+      "zone_181": 550,
+      "zone_97": 316,
+      "zone_189": 272,
+      "zone_25": 422,
+      "subway_ridership": 174,
+      "subway_transfers": 2
+    },
+    "2": {
+      "zone_181": 356,
+      "zone_97": 227,
+      "zone_189": 172,
+      "zone_25": 293,
+      "subway_ridership": 90,
+      "subway_transfers": 2
+    },
+    "3": {
+      "zone_181": 230,
+      "zone_97": 146,
+      "zone_189": 103,
+      "zone_25": 204,
+      "subway_ridership": 56,
+      "subway_transfers": 1
+    },
+    "4": {
+      "zone_181": 163,
+      "zone_97": 106,
+      "zone_189": 65,
+      "zone_25": 121,
+      "subway_ridership": 46,
+      "subway_transfers": 4
+    },
+    "5": {
+      "zone_181": 123,
+      "zone_97": 93,
+      "zone_189": 48,
+      "zone_25": 78,
+      "subway_ridership": 88,
+      "subway_transfers": 5
+    },
+    "6": {
+      "zone_181": 166,
+      "zone_97": 122,
+      "zone_189": 54,
+      "zone_25": 101,
+      "subway_ridership": 185,
+      "subway_transfers": 6
+    },
+    "7": {
+      "zone_181": 231,
+      "zone_97": 154,
+      "zone_189": 78,
+      "zone_25": 134,
+      "subway_ridership": 290,
+      "subway_transfers": 16
+    },
+    "8": {
+      "zone_181": 306,
+      "zone_97": 189,
+      "zone_189": 113,
+      "zone_25": 197,
+      "subway_ridership": 401,
+      "subway_transfers": 14
+    },
+    "9": {
+      "zone_181": 409,
+      "zone_97": 245,
+      "zone_189": 170,
+      "zone_25": 247,
+      "subway_ridership": 533,
+      "subway_transfers": 22
+    },
+    "10": {
+      "zone_181": 509,
+      "zone_97": 339,
+      "zone_189": 215,
+      "zone_25": 323,
+      "subway_ridership": 709,
+      "subway_transfers": 20
+    },
+    "11": {
+      "zone_181": 642,
+      "zone_97": 404,
+      "zone_189": 273,
+      "zone_25": 395,
+      "subway_ridership": 892,
+      "subway_transfers": 29
+    },
+    "12": {
+      "zone_181": 658,
+      "zone_97": 453,
+      "zone_189": 264,
+      "zone_25": 380,
+      "subway_ridership": 1101,
+      "subway_transfers": 32
+    },
+    "13": {
+      "zone_181": 637,
+      "zone_97": 478,
+      "zone_189": 260,
+      "zone_25": 364,
+      "subway_ridership": 1288,
+      "subway_transfers": 36
+    },
+    "14": {
+      "zone_181": 654,
+      "zone_97": 504,
+      "zone_189": 265,
+      "zone_25": 372,
+      "subway_ridership": 1590,
+      "subway_transfers": 36
+    },
+    "15": {
+      "zone_181": 635,
+      "zone_97": 498,
+      "zone_189": 239,
+      "zone_25": 382,
+      "subway_ridership": 1886,
+      "subway_transfers": 36
+    },
+    "16": {
+      "zone_181": 674,
+      "zone_97": 528,
+      "zone_189": 272,
+      "zone_25": 405,
+      "subway_ridership": 1890,
+      "subway_transfers": 33
+    },
+    "17": {
+      "zone_181": 758,
+      "zone_97": 544,
+      "zone_189": 313,
+      "zone_25": 429,
+      "subway_ridership": 2194,
+      "subway_transfers": 34
+    },
+    "18": {
+      "zone_181": 850,
+      "zone_97": 598,
+      "zone_189": 360,
+      "zone_25": 429,
+      "subway_ridership": 1618,
+      "subway_transfers": 39
+    },
+    "19": {
+      "zone_181": 856,
+      "zone_97": 601,
+      "zone_189": 425,
+      "zone_25": 458,
+      "subway_ridership": 1296,
+      "subway_transfers": 23
+    },
+    "20": {
+      "zone_181": 826,
+      "zone_97": 592,
+      "zone_189": 404,
+      "zone_25": 466,
+      "subway_ridership": 1065,
+      "subway_transfers": 22
+    },
+    "21": {
+      "zone_181": 819,
+      "zone_97": 564,
+      "zone_189": 407,
+      "zone_25": 469,
+      "subway_ridership": 887,
+      "subway_transfers": 14
+    },
+    "22": {
+      "zone_181": 786,
+      "zone_97": 548,
+      "zone_189": 406,
+      "zone_25": 508,
+      "subway_ridership": 671,
+      "subway_transfers": 7
+    },
+    "23": {
+      "zone_181": 696,
+      "zone_97": 420,
+      "zone_189": 355,
+      "zone_25": 442,
+      "subway_ridership": 423,
+      "subway_transfers": 7
+    }
+  },
+  "gameday": {
+    "0": {
+      "zone_181": 944,
+      "zone_97": 597,
+      "zone_189": 446,
+      "zone_25": 660,
+      "subway_ridership": 467,
+      "subway_transfers": 7
+    },
+    "1": {
+      "zone_181": 589,
+      "zone_97": 387,
+      "zone_189": 267,
+      "zone_25": 501,
+      "subway_ridership": 215,
+      "subway_transfers": 5
+    },
+    "2": {
+      "zone_181": 426,
+      "zone_97": 254,
+      "zone_189": 190,
+      "zone_25": 370,
+      "subway_ridership": 105,
+      "subway_transfers": 6
+    },
+    "3": {
+      "zone_181": 233,
+      "zone_97": 179,
+      "zone_189": 108,
+      "zone_25": 234,
+      "subway_ridership": 75,
+      "subway_transfers": 1
+    },
+    "4": {
+      "zone_181": 170,
+      "zone_97": 153,
+      "zone_189": 68,
+      "zone_25": 127,
+      "subway_ridership": 53,
+      "subway_transfers": 6
+    },
+    "5": {
+      "zone_181": 145,
+      "zone_97": 123,
+      "zone_189": 46,
+      "zone_25": 88,
+      "subway_ridership": 113,
+      "subway_transfers": 11
+    },
+    "6": {
+      "zone_181": 185,
+      "zone_97": 144,
+      "zone_189": 58,
+      "zone_25": 127,
+      "subway_ridership": 256,
+      "subway_transfers": 8
+    },
+    "7": {
+      "zone_181": 302,
+      "zone_97": 190,
+      "zone_189": 103,
+      "zone_25": 199,
+      "subway_ridership": 405,
+      "subway_transfers": 12
+    },
+    "8": {
+      "zone_181": 479,
+      "zone_97": 279,
+      "zone_189": 165,
+      "zone_25": 294,
+      "subway_ridership": 619,
+      "subway_transfers": 22
+    },
+    "9": {
+      "zone_181": 611,
+      "zone_97": 356,
+      "zone_189": 202,
+      "zone_25": 390,
+      "subway_ridership": 780,
+      "subway_transfers": 26
+    },
+    "10": {
+      "zone_181": 676,
+      "zone_97": 418,
+      "zone_189": 289,
+      "zone_25": 467,
+      "subway_ridership": 1106,
+      "subway_transfers": 39
+    },
+    "11": {
+      "zone_181": 739,
+      "zone_97": 430,
+      "zone_189": 287,
+      "zone_25": 438,
+      "subway_ridership": 1327,
+      "subway_transfers": 38
+    },
+    "12": {
+      "zone_181": 751,
+      "zone_97": 501,
+      "zone_189": 304,
+      "zone_25": 478,
+      "subway_ridership": 1750,
+      "subway_transfers": 63
+    },
+    "13": {
+      "zone_181": 731,
+      "zone_97": 544,
+      "zone_189": 327,
+      "zone_25": 449,
+      "subway_ridership": 1980,
+      "subway_transfers": 58
+    },
+    "14": {
+      "zone_181": 813,
+      "zone_97": 519,
+      "zone_189": 354,
+      "zone_25": 447,
+      "subway_ridership": 2139,
+      "subway_transfers": 68
+    },
+    "15": {
+      "zone_181": 834,
+      "zone_97": 560,
+      "zone_189": 349,
+      "zone_25": 447,
+      "subway_ridership": 2291,
+      "subway_transfers": 61
+    },
+    "16": {
+      "zone_181": 917,
+      "zone_97": 607,
+      "zone_189": 347,
+      "zone_25": 554,
+      "subway_ridership": 2324,
+      "subway_transfers": 49
+    },
+    "17": {
+      "zone_181": 1082,
+      "zone_97": 797,
+      "zone_189": 451,
+      "zone_25": 577,
+      "subway_ridership": 2486,
+      "subway_transfers": 75
+    },
+    "18": {
+      "zone_181": 1293,
+      "zone_97": 930,
+      "zone_189": 563,
+      "zone_25": 606,
+      "subway_ridership": 2311,
+      "subway_transfers": 59
+    },
+    "19": {
+      "zone_181": 1125,
+      "zone_97": 806,
+      "zone_189": 545,
+      "zone_25": 672,
+      "subway_ridership": 1854,
+      "subway_transfers": 37
+    },
+    "20": {
+      "zone_181": 1065,
+      "zone_97": 742,
+      "zone_189": 531,
+      "zone_25": 616,
+      "subway_ridership": 1703,
+      "subway_transfers": 37
+    },
+    "21": {
+      "zone_181": 1201,
+      "zone_97": 795,
+      "zone_189": 482,
+      "zone_25": 613,
+      "subway_ridership": 6457,
+      "subway_transfers": 23
+    },
+    "22": {
+      "zone_181": 1290,
+      "zone_97": 736,
+      "zone_189": 552,
+      "zone_25": 676,
+      "subway_ridership": 1937,
+      "subway_transfers": 11
+    },
+    "23": {
+      "zone_181": 1211,
+      "zone_97": 722,
+      "zone_189": 590,
+      "zone_25": 806,
+      "subway_ridership": 906,
+      "subway_transfers": 11
+    }
+  }
+}

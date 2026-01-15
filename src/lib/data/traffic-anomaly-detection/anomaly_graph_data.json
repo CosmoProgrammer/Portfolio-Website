@@ -1,0 +1,740 @@
+{
+  "metadata": {
+    "game_date": "2023-03-31",
+    "non_game_date": "Average of 48 non-game days",
+    "game_day_of_week": "Friday",
+    "zones_analyzed": [
+      181,
+      97,
+      189,
+      25
+    ],
+    "primary_zone": 181,
+    "anomaly_score": 2.22,
+    "description": "Hourly taxi and subway activity comparison between a game day and average non-game day baseline"
+  },
+  "game_day": {
+    "0": {
+      "hour": 0,
+      "hour_label": "00:00",
+      "taxi_trips": 1180,
+      "taxi_by_zone": {
+        "zone_181": 438,
+        "zone_97": 307,
+        "zone_189": 166,
+        "zone_25": 269
+      },
+      "subway_ridership": 213,
+      "subway_transfers": 12,
+      "total_subway": 225,
+      "total_activity": 1405
+    },
+    "1": {
+      "hour": 1,
+      "hour_label": "01:00",
+      "taxi_trips": 648,
+      "taxi_by_zone": {
+        "zone_181": 226,
+        "zone_97": 163,
+        "zone_189": 109,
+        "zone_25": 150
+      },
+      "subway_ridership": 121,
+      "subway_transfers": 3,
+      "total_subway": 124,
+      "total_activity": 772
+    },
+    "2": {
+      "hour": 2,
+      "hour_label": "02:00",
+      "taxi_trips": 332,
+      "taxi_by_zone": {
+        "zone_181": 117,
+        "zone_97": 73,
+        "zone_189": 41,
+        "zone_25": 101
+      },
+      "subway_ridership": 60,
+      "subway_transfers": 2,
+      "total_subway": 62,
+      "total_activity": 394
+    },
+    "3": {
+      "hour": 3,
+      "hour_label": "03:00",
+      "taxi_trips": 240,
+      "taxi_by_zone": {
+        "zone_181": 88,
+        "zone_97": 57,
+        "zone_189": 31,
+        "zone_25": 64
+      },
+      "subway_ridership": 60,
+      "subway_transfers": 3,
+      "total_subway": 63,
+      "total_activity": 303
+    },
+    "4": {
+      "hour": 4,
+      "hour_label": "04:00",
+      "taxi_trips": 242,
+      "taxi_by_zone": {
+        "zone_181": 85,
+        "zone_97": 61,
+        "zone_189": 37,
+        "zone_25": 59
+      },
+      "subway_ridership": 190,
+      "subway_transfers": 8,
+      "total_subway": 198,
+      "total_activity": 440
+    },
+    "5": {
+      "hour": 5,
+      "hour_label": "05:00",
+      "taxi_trips": 387,
+      "taxi_by_zone": {
+        "zone_181": 151,
+        "zone_97": 112,
+        "zone_189": 44,
+        "zone_25": 80
+      },
+      "subway_ridership": 290,
+      "subway_transfers": 13,
+      "total_subway": 303,
+      "total_activity": 690
+    },
+    "6": {
+      "hour": 6,
+      "hour_label": "06:00",
+      "taxi_trips": 703,
+      "taxi_by_zone": {
+        "zone_181": 274,
+        "zone_97": 184,
+        "zone_189": 74,
+        "zone_25": 171
+      },
+      "subway_ridership": 739,
+      "subway_transfers": 27,
+      "total_subway": 766,
+      "total_activity": 1469
+    },
+    "7": {
+      "hour": 7,
+      "hour_label": "07:00",
+      "taxi_trips": 1078,
+      "taxi_by_zone": {
+        "zone_181": 420,
+        "zone_97": 303,
+        "zone_189": 142,
+        "zone_25": 213
+      },
+      "subway_ridership": 1719,
+      "subway_transfers": 61,
+      "total_subway": 1780,
+      "total_activity": 2858
+    },
+    "8": {
+      "hour": 8,
+      "hour_label": "08:00",
+      "taxi_trips": 1420,
+      "taxi_by_zone": {
+        "zone_181": 540,
+        "zone_97": 389,
+        "zone_189": 204,
+        "zone_25": 287
+      },
+      "subway_ridership": 2503,
+      "subway_transfers": 78,
+      "total_subway": 2581,
+      "total_activity": 4001
+    },
+    "9": {
+      "hour": 9,
+      "hour_label": "09:00",
+      "taxi_trips": 1286,
+      "taxi_by_zone": {
+        "zone_181": 473,
+        "zone_97": 335,
+        "zone_189": 166,
+        "zone_25": 312
+      },
+      "subway_ridership": 1429,
+      "subway_transfers": 55,
+      "total_subway": 1484,
+      "total_activity": 2770
+    },
+    "10": {
+      "hour": 10,
+      "hour_label": "10:00",
+      "taxi_trips": 1258,
+      "taxi_by_zone": {
+        "zone_181": 435,
+        "zone_97": 344,
+        "zone_189": 163,
+        "zone_25": 316
+      },
+      "subway_ridership": 911,
+      "subway_transfers": 32,
+      "total_subway": 943,
+      "total_activity": 2201
+    },
+    "11": {
+      "hour": 11,
+      "hour_label": "11:00",
+      "taxi_trips": 1316,
+      "taxi_by_zone": {
+        "zone_181": 494,
+        "zone_97": 310,
+        "zone_189": 167,
+        "zone_25": 345
+      },
+      "subway_ridership": 1107,
+      "subway_transfers": 36,
+      "total_subway": 1143,
+      "total_activity": 2459
+    },
+    "12": {
+      "hour": 12,
+      "hour_label": "12:00",
+      "taxi_trips": 1307,
+      "taxi_by_zone": {
+        "zone_181": 458,
+        "zone_97": 359,
+        "zone_189": 156,
+        "zone_25": 334
+      },
+      "subway_ridership": 1124,
+      "subway_transfers": 38,
+      "total_subway": 1162,
+      "total_activity": 2469
+    },
+    "13": {
+      "hour": 13,
+      "hour_label": "13:00",
+      "taxi_trips": 1363,
+      "taxi_by_zone": {
+        "zone_181": 475,
+        "zone_97": 384,
+        "zone_189": 185,
+        "zone_25": 319
+      },
+      "subway_ridership": 1523,
+      "subway_transfers": 43,
+      "total_subway": 1566,
+      "total_activity": 2929
+    },
+    "14": {
+      "hour": 14,
+      "hour_label": "14:00",
+      "taxi_trips": 1493,
+      "taxi_by_zone": {
+        "zone_181": 572,
+        "zone_97": 380,
+        "zone_189": 189,
+        "zone_25": 352
+      },
+      "subway_ridership": 2371,
+      "subway_transfers": 51,
+      "total_subway": 2422,
+      "total_activity": 3915
+    },
+    "15": {
+      "hour": 15,
+      "hour_label": "15:00",
+      "taxi_trips": 1653,
+      "taxi_by_zone": {
+        "zone_181": 615,
+        "zone_97": 447,
+        "zone_189": 230,
+        "zone_25": 361
+      },
+      "subway_ridership": 3062,
+      "subway_transfers": 67,
+      "total_subway": 3129,
+      "total_activity": 4782
+    },
+    "16": {
+      "hour": 16,
+      "hour_label": "16:00",
+      "taxi_trips": 1643,
+      "taxi_by_zone": {
+        "zone_181": 593,
+        "zone_97": 461,
+        "zone_189": 226,
+        "zone_25": 363
+      },
+      "subway_ridership": 2673,
+      "subway_transfers": 69,
+      "total_subway": 2742,
+      "total_activity": 4385
+    },
+    "17": {
+      "hour": 17,
+      "hour_label": "17:00",
+      "taxi_trips": 2016,
+      "taxi_by_zone": {
+        "zone_181": 777,
+        "zone_97": 538,
+        "zone_189": 293,
+        "zone_25": 408
+      },
+      "subway_ridership": 2840,
+      "subway_transfers": 62,
+      "total_subway": 2902,
+      "total_activity": 4918
+    },
+    "18": {
+      "hour": 18,
+      "hour_label": "18:00",
+      "taxi_trips": 2358,
+      "taxi_by_zone": {
+        "zone_181": 994,
+        "zone_97": 649,
+        "zone_189": 311,
+        "zone_25": 404
+      },
+      "subway_ridership": 2346,
+      "subway_transfers": 74,
+      "total_subway": 2420,
+      "total_activity": 4778
+    },
+    "19": {
+      "hour": 19,
+      "hour_label": "19:00",
+      "taxi_trips": 2652,
+      "taxi_by_zone": {
+        "zone_181": 948,
+        "zone_97": 752,
+        "zone_189": 422,
+        "zone_25": 530
+      },
+      "subway_ridership": 1597,
+      "subway_transfers": 30,
+      "total_subway": 1627,
+      "total_activity": 4279
+    },
+    "20": {
+      "hour": 20,
+      "hour_label": "20:00",
+      "taxi_trips": 2369,
+      "taxi_by_zone": {
+        "zone_181": 881,
+        "zone_97": 653,
+        "zone_189": 377,
+        "zone_25": 458
+      },
+      "subway_ridership": 1308,
+      "subway_transfers": 21,
+      "total_subway": 1329,
+      "total_activity": 3698
+    },
+    "21": {
+      "hour": 21,
+      "hour_label": "21:00",
+      "taxi_trips": 2569,
+      "taxi_by_zone": {
+        "zone_181": 1053,
+        "zone_97": 657,
+        "zone_189": 380,
+        "zone_25": 479
+      },
+      "subway_ridership": 4170,
+      "subway_transfers": 17,
+      "total_subway": 4187,
+      "total_activity": 6756
+    },
+    "22": {
+      "hour": 22,
+      "hour_label": "22:00",
+      "taxi_trips": 3044,
+      "taxi_by_zone": {
+        "zone_181": 1175,
+        "zone_97": 805,
+        "zone_189": 476,
+        "zone_25": 588
+      },
+      "subway_ridership": 2940,
+      "subway_transfers": 8,
+      "total_subway": 2948,
+      "total_activity": 5992
+    },
+    "23": {
+      "hour": 23,
+      "hour_label": "23:00",
+      "taxi_trips": 2804,
+      "taxi_by_zone": {
+        "zone_181": 1020,
+        "zone_97": 681,
+        "zone_189": 526,
+        "zone_25": 577
+      },
+      "subway_ridership": 738,
+      "subway_transfers": 10,
+      "total_subway": 748,
+      "total_activity": 3552
+    }
+  },
+  "non_game_day": {
+    "0": {
+      "hour": 0,
+      "hour_label": "00:00",
+      "taxi_trips": 1184,
+      "taxi_by_zone": {
+        "zone_181": 436,
+        "zone_97": 279,
+        "zone_189": 186,
+        "zone_25": 282
+      },
+      "subway_ridership": 341,
+      "subway_transfers": 4,
+      "total_subway": 346,
+      "total_activity": 1530
+    },
+    "1": {
+      "hour": 1,
+      "hour_label": "01:00",
+      "taxi_trips": 662,
+      "taxi_by_zone": {
+        "zone_181": 236,
+        "zone_97": 152,
+        "zone_189": 99,
+        "zone_25": 173
+      },
+      "subway_ridership": 101,
+      "subway_transfers": 1,
+      "total_subway": 103,
+      "total_activity": 765
+    },
+    "2": {
+      "hour": 2,
+      "hour_label": "02:00",
+      "taxi_trips": 369,
+      "taxi_by_zone": {
+        "zone_181": 131,
+        "zone_97": 87,
+        "zone_189": 51,
+        "zone_25": 98
+      },
+      "subway_ridership": 46,
+      "subway_transfers": 2,
+      "total_subway": 48,
+      "total_activity": 417
+    },
+    "3": {
+      "hour": 3,
+      "hour_label": "03:00",
+      "taxi_trips": 234,
+      "taxi_by_zone": {
+        "zone_181": 85,
+        "zone_97": 55,
+        "zone_189": 33,
+        "zone_25": 59
+      },
+      "subway_ridership": 34,
+      "subway_transfers": 3,
+      "total_subway": 37,
+      "total_activity": 271
+    },
+    "4": {
+      "hour": 4,
+      "hour_label": "04:00",
+      "taxi_trips": 265,
+      "taxi_by_zone": {
+        "zone_181": 95,
+        "zone_97": 67,
+        "zone_189": 37,
+        "zone_25": 66
+      },
+      "subway_ridership": 77,
+      "subway_transfers": 12,
+      "total_subway": 89,
+      "total_activity": 355
+    },
+    "5": {
+      "hour": 5,
+      "hour_label": "05:00",
+      "taxi_trips": 388,
+      "taxi_by_zone": {
+        "zone_181": 141,
+        "zone_97": 99,
+        "zone_189": 49,
+        "zone_25": 98
+      },
+      "subway_ridership": 192,
+      "subway_transfers": 12,
+      "total_subway": 205,
+      "total_activity": 593
+    },
+    "6": {
+      "hour": 6,
+      "hour_label": "06:00",
+      "taxi_trips": 664,
+      "taxi_by_zone": {
+        "zone_181": 263,
+        "zone_97": 167,
+        "zone_189": 75,
+        "zone_25": 158
+      },
+      "subway_ridership": 695,
+      "subway_transfers": 23,
+      "total_subway": 719,
+      "total_activity": 1384
+    },
+    "7": {
+      "hour": 7,
+      "hour_label": "07:00",
+      "taxi_trips": 1013,
+      "taxi_by_zone": {
+        "zone_181": 408,
+        "zone_97": 267,
+        "zone_189": 118,
+        "zone_25": 218
+      },
+      "subway_ridership": 1602,
+      "subway_transfers": 48,
+      "total_subway": 1651,
+      "total_activity": 2664
+    },
+    "8": {
+      "hour": 8,
+      "hour_label": "08:00",
+      "taxi_trips": 1302,
+      "taxi_by_zone": {
+        "zone_181": 516,
+        "zone_97": 336,
+        "zone_189": 165,
+        "zone_25": 283
+      },
+      "subway_ridership": 2038,
+      "subway_transfers": 60,
+      "total_subway": 2098,
+      "total_activity": 3401
+    },
+    "9": {
+      "hour": 9,
+      "hour_label": "09:00",
+      "taxi_trips": 1283,
+      "taxi_by_zone": {
+        "zone_181": 484,
+        "zone_97": 335,
+        "zone_189": 164,
+        "zone_25": 298
+      },
+      "subway_ridership": 1331,
+      "subway_transfers": 41,
+      "total_subway": 1372,
+      "total_activity": 2656
+    },
+    "10": {
+      "hour": 10,
+      "hour_label": "10:00",
+      "taxi_trips": 1220,
+      "taxi_by_zone": {
+        "zone_181": 454,
+        "zone_97": 317,
+        "zone_189": 158,
+        "zone_25": 290
+      },
+      "subway_ridership": 986,
+      "subway_transfers": 28,
+      "total_subway": 1014,
+      "total_activity": 2235
+    },
+    "11": {
+      "hour": 11,
+      "hour_label": "11:00",
+      "taxi_trips": 1230,
+      "taxi_by_zone": {
+        "zone_181": 459,
+        "zone_97": 312,
+        "zone_189": 160,
+        "zone_25": 297
+      },
+      "subway_ridership": 1053,
+      "subway_transfers": 27,
+      "total_subway": 1081,
+      "total_activity": 2312
+    },
+    "12": {
+      "hour": 12,
+      "hour_label": "12:00",
+      "taxi_trips": 1246,
+      "taxi_by_zone": {
+        "zone_181": 465,
+        "zone_97": 322,
+        "zone_189": 161,
+        "zone_25": 297
+      },
+      "subway_ridership": 1264,
+      "subway_transfers": 34,
+      "total_subway": 1299,
+      "total_activity": 2546
+    },
+    "13": {
+      "hour": 13,
+      "hour_label": "13:00",
+      "taxi_trips": 1277,
+      "taxi_by_zone": {
+        "zone_181": 479,
+        "zone_97": 328,
+        "zone_189": 172,
+        "zone_25": 297
+      },
+      "subway_ridership": 1528,
+      "subway_transfers": 44,
+      "total_subway": 1573,
+      "total_activity": 2851
+    },
+    "14": {
+      "hour": 14,
+      "hour_label": "14:00",
+      "taxi_trips": 1418,
+      "taxi_by_zone": {
+        "zone_181": 542,
+        "zone_97": 362,
+        "zone_189": 189,
+        "zone_25": 323
+      },
+      "subway_ridership": 2048,
+      "subway_transfers": 45,
+      "total_subway": 2093,
+      "total_activity": 3512
+    },
+    "15": {
+      "hour": 15,
+      "hour_label": "15:00",
+      "taxi_trips": 1514,
+      "taxi_by_zone": {
+        "zone_181": 581,
+        "zone_97": 386,
+        "zone_189": 203,
+        "zone_25": 343
+      },
+      "subway_ridership": 2552,
+      "subway_transfers": 55,
+      "total_subway": 2608,
+      "total_activity": 4122
+    },
+    "16": {
+      "hour": 16,
+      "hour_label": "16:00",
+      "taxi_trips": 1609,
+      "taxi_by_zone": {
+        "zone_181": 598,
+        "zone_97": 420,
+        "zone_189": 220,
+        "zone_25": 370
+      },
+      "subway_ridership": 2546,
+      "subway_transfers": 64,
+      "total_subway": 2611,
+      "total_activity": 4220
+    },
+    "17": {
+      "hour": 17,
+      "hour_label": "17:00",
+      "taxi_trips": 1949,
+      "taxi_by_zone": {
+        "zone_181": 733,
+        "zone_97": 505,
+        "zone_189": 276,
+        "zone_25": 433
+      },
+      "subway_ridership": 2719,
+      "subway_transfers": 63,
+      "total_subway": 2782,
+      "total_activity": 4732
+    },
+    "18": {
+      "hour": 18,
+      "hour_label": "18:00",
+      "taxi_trips": 2375,
+      "taxi_by_zone": {
+        "zone_181": 891,
+        "zone_97": 644,
+        "zone_189": 354,
+        "zone_25": 484
+      },
+      "subway_ridership": 2270,
+      "subway_transfers": 57,
+      "total_subway": 2327,
+      "total_activity": 4702
+    },
+    "19": {
+      "hour": 19,
+      "hour_label": "19:00",
+      "taxi_trips": 2600,
+      "taxi_by_zone": {
+        "zone_181": 937,
+        "zone_97": 712,
+        "zone_189": 404,
+        "zone_25": 545
+      },
+      "subway_ridership": 1631,
+      "subway_transfers": 35,
+      "total_subway": 1667,
+      "total_activity": 4268
+    },
+    "20": {
+      "hour": 20,
+      "hour_label": "20:00",
+      "taxi_trips": 2304,
+      "taxi_by_zone": {
+        "zone_181": 823,
+        "zone_97": 617,
+        "zone_189": 368,
+        "zone_25": 495
+      },
+      "subway_ridership": 1241,
+      "subway_transfers": 24,
+      "total_subway": 1265,
+      "total_activity": 3570
+    },
+    "21": {
+      "hour": 21,
+      "hour_label": "21:00",
+      "taxi_trips": 2252,
+      "taxi_by_zone": {
+        "zone_181": 829,
+        "zone_97": 562,
+        "zone_189": 366,
+        "zone_25": 494
+      },
+      "subway_ridership": 1124,
+      "subway_transfers": 14,
+      "total_subway": 1139,
+      "total_activity": 3392
+    },
+    "22": {
+      "hour": 22,
+      "hour_label": "22:00",
+      "taxi_trips": 2494,
+      "taxi_by_zone": {
+        "zone_181": 902,
+        "zone_97": 600,
+        "zone_189": 419,
+        "zone_25": 571
+      },
+      "subway_ridership": 923,
+      "subway_transfers": 8,
+      "total_subway": 931,
+      "total_activity": 3426
+    },
+    "23": {
+      "hour": 23,
+      "hour_label": "23:00",
+      "taxi_trips": 2677,
+      "taxi_by_zone": {
+        "zone_181": 970,
+        "zone_97": 645,
+        "zone_189": 450,
+        "zone_25": 611
+      },
+      "subway_ridership": 1010,
+      "subway_transfers": 7,
+      "total_subway": 1017,
+      "total_activity": 3695
+    }
+  }
+}
