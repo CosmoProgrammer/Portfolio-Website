@@ -7,8 +7,6 @@
 
   let { children } = $props();
 
-  // FIX: Check if the path starts with '/blog/' 
-  // This returns FALSE for '/blog' (Home) but TRUE for '/blog/anything-else'
   const isBlogPost = $derived(page.url.pathname.startsWith('/blog/'));
   
   let isDark = $state(false);
