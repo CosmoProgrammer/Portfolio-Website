@@ -47,21 +47,36 @@
   <h1 class="font-display text-4xl md:text-5xl font-medium mb-8 leading-tight">
     Hi! I'm Anirudh.
   </h1>
-  <div class="prose dark:prose-invert prose-lg text-subtext-light dark:text-subtext-dark leading-relaxed font-light">
+  <div class="emph prose dark:prose-invert prose-lg text-subtext-light dark:text-subtext-dark leading-relaxed font-light">
     <p class="mb-6">
-      I'm a third-year Computer Science student at <a href="https://www.bits-pilani.ac.in/hyderabad/" target="_blank" rel="noopener noreferrer" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline"><strong>BITS Pilani, Hyderabad Campus</strong></a>. My research interests include <strong>graph ML</strong> and <strong>reinforcement learning</strong>. When bored, you can find me watching 2-hour video essays on Elder Scrolls lore.
+      I'm a third-year Computer Science student at <a href="https://www.bits-pilani.ac.in/hyderabad/" target="_blank" rel="noopener noreferrer" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap">BITS Pilani, Hyderabad Campus</a>. My research interests include <strong>graph ML</strong> and <strong>reinforcement learning</strong>. When bored, you can find me watching 2-hour video essays on Elder Scrolls lore.
     </p>
   </div>
 </section>
 
 <section class="mb-20">
   <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-8">News</h2>
-  <ul class="space-y-3 text-sm text-subtext-light dark:text-subtext-dark leading-relaxed" role="list">
-    <li><strong>Nov 2026:</strong> Started my <strong>IASc–INSA–NASI Summer Research Fellowship</strong> with <em>Prof. N. R. Vadlamani</em> at <strong>IIT Madras</strong>, putting in-situ visualisation into the group's CFD solver.</li>
-    <li><strong>Oct 2026:</strong> Submitted my first paper, as first author, to <strong>AAMAS 2027</strong> (with <em>Chandrasekhar V</em> and <em>Prof. Paresh Saxena</em>).</li>
-    <li><strong>Aug 2026:</strong> Began collaborating with <strong>Issquared Inc.</strong> on the packet-processing fast path of a high-throughput router.</li>
-    <li><strong>Aug 2026:</strong> I'll be interning at <strong>Teradata</strong> in summer 2027.</li>
-    <li><strong>Jun 2026:</strong> Spent the summer at <strong>IISc Bengaluru (RBCCPS)</strong> with <em>Prof. Pandarasamy Arjunan</em>, on federated multi-task learning for building energy data.</li>
+  <ul class="space-y-5" role="list">
+    <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
+      <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Nov 2026</span>
+      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Started my <strong>IASc–INSA–NASI Summer Research Fellowship</strong> with <em>Prof. N. R. Vadlamani</em> at <strong>IIT Madras</strong>, putting in-situ visualisation into the group's CFD solver.</p>
+    </li>
+    <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
+      <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Oct 2026</span>
+      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Submitted my first paper, as first author, to <strong>AAMAS 2027</strong> (with <em>Chandrasekhar V</em> and <em>Prof. Paresh Saxena</em>).</p>
+    </li>
+    <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
+      <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Aug 2026</span>
+      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Began collaborating with <strong>Issquared Inc.</strong> on the packet-processing fast path of a high-throughput router.</p>
+    </li>
+    <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
+      <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Aug 2026</span>
+      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">I'll be interning at <strong>Teradata</strong> in summer 2027.</p>
+    </li>
+    <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
+      <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Jun 2026</span>
+      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Spent the summer at <strong>IISc Bengaluru (RBCCPS)</strong> with <em>Prof. Pandarasamy Arjunan</em>, on federated multi-task learning for building energy data.</p>
+    </li>
   </ul>
 </section>
 

@@ -1,6 +1,4 @@
 <script lang="ts">
-  import ContactLinks from '$lib/components/ContactLinks.svelte';
-
   interface Entry {
     title: string;
     location?: string;
@@ -29,6 +27,14 @@
     'Docker': 'tag-blue',
     'Redis': 'tag-red',
     'AWS S3': 'tag-amber',
+  };
+
+  const interestColor: Record<string, string> = {
+    'Graph neural networks': 'tag-amber',
+    'Geometric deep learning': 'tag-purple',
+    'Multi-agent RL': 'tag-red',
+    'Training dynamics of deep RL': 'tag-teal',
+    'Efficient ML systems': 'tag-blue',
   };
 
   const interests = ["Graph neural networks", "Geometric deep learning", "Multi-agent RL", "Training dynamics of deep RL", "Efficient ML systems"];
@@ -119,6 +125,29 @@
       ],
     },
   ];
+
+  type Tab = 'research' | 'industry' | 'projects';
+  const tabs: { id: Tab; label: string }[] = [
+    { id: 'research', label: 'Research' },
+    { id: 'industry', label: 'Industry' },
+    { id: 'projects', label: 'Projects' },
+  ];
+  let activeTab: Tab = $state('research');
+  const byId = (id: Tab) => sections.find((x) => x.heading.toLowerCase() === id)!;
+
+  function openTab(tab: Tab) {
+    activeTab = tab;
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function goTo(id: string) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function onTabKey(e: KeyboardEvent, i: number) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].id;
+    activeTab = next;
+    document.getElementById(`tab-${next}`)?.focus();
+  }
 </script>
 
 <svelte:head>
@@ -131,169 +160,178 @@
   <h1 class="font-display text-4xl md:text-5xl font-medium mb-8 leading-tight">
     About me.
   </h1>
-  <div class="prose dark:prose-invert text-[0.95rem] md:text-[1rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">
-    <p class="mb-4">I'm a third-year CS undergrad at <strong>BITS Pilani, Hyderabad</strong>. I first got into Machine Learning in second year, but came across GNNs a bit later while trying to work with graphical data for a project.</p>
+
+  <div class="emph prose dark:prose-invert text-[0.95rem] md:text-[1rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">
+    <p class="mb-4">I'm a third-year CS undergrad at <a href="https://www.bits-pilani.ac.in/hyderabad/" target="_blank" rel="noopener noreferrer" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap">BITS Pilani, Hyderabad</a>. I first got into Machine Learning in second year, but came across GNNs a bit later while trying to work with graphical data for a project.</p>
     <p class="mb-4">That led me to <strong>geometric deep learning</strong>: the idea that the structure and symmetries in data should help the model, not get engineered away in preprocessing. It's less "here's a bigger model" and more (in my opinion) a better way to think about what a model should know or care about.</p>
     <p class="mb-4">Right now most of my time goes into <strong>multi-agent RL</strong>. With <em>Prof. Paresh Saxena</em> I've been looking at shared deep Q-learners that learn a good offloading policy but then lose it, and at what stops that from happening. I also like working with systems; currently I'm building a <strong>packet-processing fast path</strong> for a router at <strong>Issquared</strong>, and putting <strong>in-situ visualisation</strong> into a CFD solver at <strong>IIT Madras</strong>.</p>
     <p class="mb-4">Next summer I'll be at <strong>Teradata</strong> as a software engineering intern.</p>
   </div>
-  <div class="mt-6 flex flex-wrap gap-2">
+
+  <div class="mt-6 flex flex-wrap items-center gap-2">
+    <span class="font-mono text-[10.5px] uppercase tracking-widest text-subtext-light dark:text-subtext-dark mr-2">Selected work</span>
+    <button type="button" onclick={() => goTo('paper')} class="pill">
+      <span class="font-display text-sm">Paper</span>
+      <span class="font-mono text-[10px] uppercase tracking-widest">01</span>
+    </button>
+    {#each tabs as t}
+      <button type="button" onclick={() => openTab(t.id)} class="pill">
+        <span class="font-display text-sm">{t.label}</span>
+        <span class="font-mono text-[10px] uppercase tracking-widest">{String(byId(t.id).entries.length).padStart(2, '0')}</span>
+      </button>
+    {/each}
+    <button type="button" onclick={() => goTo('background')} class="pill">
+      <span class="font-display text-sm">Background</span>
+      <span class="font-mono text-[10px] uppercase tracking-widest">03</span>
+    </button>
+  </div>
+</section>
+
+<section class="mb-16">
+  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-4">Research Interests</h2>
+  <div class="flex flex-wrap gap-2">
     {#each interests as interest}
-      <span class="font-mono text-xs px-2.5 py-1 rounded-sm border text-subtext-light dark:text-subtext-dark border-black/10 dark:border-white/10">
+      <span class="font-mono text-xs px-2.5 py-1 rounded-sm border {interestColor[interest] ?? 'tag-gray'}">
         {interest}
       </span>
     {/each}
   </div>
 </section>
 
-<section class="mb-16">
-  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Education</h2>
-  <article class="border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-5 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
-    <p class="text-[0.95rem] leading-snug"><strong>BITS Pilani, Hyderabad Campus</strong> · BE Computer Science · <strong>2024 – 2028</strong> (expected) · CGPA <strong>8.66</strong></p>
-  </article>
-</section>
-
-<section class="mb-16">
+<section id="paper" class="mb-16 scroll-mt-24">
   <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Paper</h2>
-  <article class="border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-5 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
-    <p class="font-mono text-xs text-subtext-light dark:text-subtext-dark mb-2"><strong>Under review · AAMAS 2027</strong></p>
-    <p class="text-sm text-subtext-light dark:text-subtext-dark mb-1"><strong>Anirudh M</strong>, Chandrasekhar V, Paresh Saxena</p>
-    <h3 class="font-display text-lg font-medium leading-snug mb-3"><em>Multi-agent deep RL for computation offloading in satellite-edge networks.</em></h3>
-    <p class="text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">Parameter-shared deep Q-learners learn a good offloading policy in all 110 runs, then <strong>lose it in 52.7%</strong> of them, and 44.5% end up costlier than processing every task locally. A <strong>GNN learner whose server nodes carry congestion information</strong> has <strong>no bad endpoints in 110 runs</strong> and cuts latency and energy cost by <strong>29.7%</strong>. With the architecture and weights held fixed, adding congestion information alone takes bad endpoints from 72.5% to 7.5% (40 paired runs).</p>
+  <article class="card">
+    <p class="font-mono text-[10.5px] uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-2">Under review · AAMAS 2027</p>
+    <h3 class="font-display text-lg font-medium leading-snug mb-1"><em>Multi-agent deep RL for computation offloading in satellite-edge networks.</em></h3>
+    <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark mb-3"><strong class="text-text-light dark:text-text-dark">Anirudh M</strong>, Chandrasekhar V, Paresh Saxena</p>
+    <div class="flex flex-wrap gap-1.5 mb-3">
+      <span class="tag tag-red">Reinforcement learning</span>
+      <span class="tag tag-amber">GNN</span>
+    </div>
+    <p class="emph text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">Parameter-shared deep Q-learners learn a good offloading policy in all 110 runs, then <strong>lose it in 52.7%</strong> of them, and 44.5% end up costlier than processing every task locally. A <strong>GNN learner whose server nodes carry congestion information</strong> has <strong>no bad endpoints in 110 runs</strong> and cuts latency and energy cost by <strong>29.7%</strong>. With the architecture and weights held fixed, adding congestion information alone takes bad endpoints from 72.5% to 7.5% (40 paired runs).</p>
   </article>
 </section>
 
-{#each sections as section}
-  <section class="mb-16">
-    <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">{section.heading}</h2>
-    <div class="space-y-4">
-      {#each section.entries as entry}
-        <article class="border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-5 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
-          <div>
-            <h3 class="inline font-display text-lg leading-snug"><strong>{entry.title}</strong>{entry.location ?? ''}</h3>
-            <p class="inline font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark"> · <em>{entry.role}</em>{#if entry.period} · <strong>{entry.period}</strong>{/if}</p>
-          </div>
+<section id="work" class="mb-16 scroll-mt-24">
+  <div class="flex gap-6 mb-6 border-b border-black/5 dark:border-white/5" role="tablist" aria-label="Work">
+    {#each tabs as t, i}
+      <button
+        id="tab-{t.id}"
+        type="button"
+        role="tab"
+        aria-selected={activeTab === t.id}
+        aria-controls="panel-{t.id}"
+        tabindex={activeTab === t.id ? 0 : -1}
+        class="font-mono text-xs uppercase tracking-widest pb-3 border-b-[1.5px] transition-colors duration-150 cursor-pointer bg-transparent
+          {activeTab === t.id
+            ? 'text-text-light dark:text-text-dark border-text-light dark:border-text-dark'
+            : 'text-subtext-light dark:text-subtext-dark border-transparent hover:text-text-light dark:hover:text-text-dark'}"
+        onclick={() => (activeTab = t.id)}
+        onkeydown={(e) => onTabKey(e, i)}
+      >
+        {t.label}
+      </button>
+    {/each}
+  </div>
 
-          {#if entry.description}
-            <p class="mt-3 text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">{@html entry.description}</p>
-          {/if}
-
-          {#if entry.tags?.length}
-            <div class="flex flex-wrap gap-1.5 mt-3">
-              {#each entry.tags as tag}
-                <span class="font-mono text-[10.5px] px-2 py-0.5 rounded-sm border {tagColor[tag]}">
-                  {tag}
+  {#each tabs as t}
+    {#if activeTab === t.id}
+      <div id="panel-{t.id}" role="tabpanel" aria-labelledby="tab-{t.id}" class="space-y-4">
+        {#each byId(t.id).entries as entry}
+          <article class="card group">
+            {#if entry.href}
+              <a href={entry.href} class="block">
+                <div class="flex justify-between items-start gap-4 mb-1">
+                  <h3 class="font-display text-lg font-medium leading-snug group-hover:text-subtext-light dark:group-hover:text-subtext-dark transition-colors">{entry.title}</h3>
+                  {#if entry.period}<span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark whitespace-nowrap mt-1">{entry.period}</span>{/if}
+                </div>
+                <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark mb-3"><em>{entry.role}</em></p>
+                {#if entry.tags?.length}
+                  <div class="flex flex-wrap gap-1.5 mb-3">
+                    {#each entry.tags as tag}<span class="tag {tagColor[tag] ?? 'tag-gray'}">{tag}</span>{/each}
+                  </div>
+                {/if}
+                {#if entry.description}<p class="emph text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">{@html entry.description}</p>{/if}
+                <span class="inline-flex items-center gap-1 mt-3 font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark">
+                  Read the write-up
+                  <svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 9L9 1M9 1H3M9 1V7" /></svg>
                 </span>
-              {/each}
-            </div>
-          {/if}
-
-          {#if entry.href}
-            <a href={entry.href} class="hover-underline inline-flex items-center gap-1 mt-3 font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark hover:text-text-light dark:hover:text-text-dark transition-colors">
-              Read the write-up
-              <svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M1 9L9 1M9 1H3M9 1V7" />
-              </svg>
-            </a>
-          {/if}
-        </article>
-      {/each}
-    </div>
-  </section>
-{/each}
-
-<section class="mb-16">
-  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Honours</h2>
-  <ul class="space-y-2 text-sm text-subtext-light dark:text-subtext-dark" role="list">
-    <li><strong>IASc–INSA–NASI Summer Research Fellowship</strong>, 2026 (placed at IIT Madras)</li>
-    <li><strong>IIIT Bangalore SRIP</strong>, 2026: selected, declined for IISc</li>
-  </ul>
+              </a>
+            {:else}
+              <div class="flex justify-between items-start gap-4 mb-1">
+                <h3 class="font-display text-lg font-medium leading-snug">{entry.title}</h3>
+                {#if entry.period}<span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark whitespace-nowrap mt-1">{entry.period}</span>{/if}
+              </div>
+              <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark {entry.description || entry.tags?.length ? 'mb-3' : ''}"><em>{entry.role}</em>{#if entry.location} · {entry.location.replace(/[()]/g, '').trim()}{/if}</p>
+              {#if entry.tags?.length}
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  {#each entry.tags as tag}<span class="tag {tagColor[tag] ?? 'tag-gray'}">{tag}</span>{/each}
+                </div>
+              {/if}
+              {#if entry.description}<p class="emph text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">{@html entry.description}</p>{/if}
+            {/if}
+          </article>
+        {/each}
+      </div>
+    {/if}
+  {/each}
 </section>
 
-<section class="mb-24">
-  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Contact</h2>
-  <div class="text-sm font-mono text-subtext-light dark:text-subtext-dark">
-    <ContactLinks />
+<section id="background" class="mb-24 scroll-mt-24">
+  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Background</h2>
+  <div class="grid gap-3 md:grid-cols-2">
+    <article class="card-sm md:col-span-2">
+      <div class="flex flex-wrap justify-between items-baseline gap-x-4 gap-y-1">
+        <span class="text-[0.95rem] leading-snug">BITS Pilani, Hyderabad Campus · BE Computer Science</span>
+        <span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark">CGPA <strong class="text-text-light dark:text-text-dark">8.66</strong> · 2024 – 2028 (expected)</span>
+      </div>
+    </article>
+    <article class="card-sm">
+      <div class="flex flex-col gap-1">
+        <span class="text-[0.95rem] leading-snug">IASc–INSA–NASI Summer Research Fellowship</span>
+        <span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark">2026 · placed at IIT Madras</span>
+      </div>
+    </article>
+    <article class="card-sm">
+      <div class="flex flex-col gap-1">
+        <span class="text-[0.95rem] leading-snug">IIIT Bangalore SRIP</span>
+        <span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark">2026 · selected, declined for IISc</span>
+      </div>
+    </article>
   </div>
 </section>
 
 <style>
-  /* Tag color variants - defined here so Tailwind purge doesn't strip them */
+  .card {
+    display: block;
+    border: 1px solid rgb(0 0 0 / 0.07);
+    border-radius: 0.125rem;
+    padding: 1.25rem;
+    transition: border-color 150ms, transform 150ms;
+  }
+  .card-sm {
+    border: 1px solid rgb(0 0 0 / 0.07);
+    border-radius: 0.125rem;
+    padding: 1rem;
+    transition: border-color 150ms, transform 150ms;
+  }
+  .card:hover, .card-sm:hover { border-color: rgb(0 0 0 / 0.15); transform: translateY(-1px); }
+  :global(.dark) .card, :global(.dark) .card-sm { border-color: rgb(255 255 255 / 0.07); }
+  :global(.dark) .card:hover, :global(.dark) .card-sm:hover { border-color: rgb(255 255 255 / 0.15); }
 
-  :global(.tag-amber) {
-    background: rgba(250, 199, 117, 0.18);
-    color: #854F0B;
-    border-color: rgba(250, 199, 117, 0.55);
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border-radius: 9999px; border: 1px solid rgb(0 0 0 / 0.1);
+    padding: 0.375rem 0.75rem; cursor: pointer; background: transparent;
+    color: var(--color-subtext-light); transition: color 150ms, border-color 150ms;
   }
-  :global(.dark .tag-amber) {
-    background: rgba(65, 36, 2, 0.6);
-    color: #FAC775;
-    border-color: rgba(133, 79, 11, 0.6);
-  }
+  .pill:hover { border-color: rgb(0 0 0 / 0.2); color: var(--color-text-light); }
+  :global(.dark) .pill { border-color: rgb(255 255 255 / 0.1); color: var(--color-subtext-dark); }
+  :global(.dark) .pill:hover { border-color: rgb(255 255 255 / 0.2); color: var(--color-text-dark); }
 
-  :global(.tag-teal) {
-    background: rgba(159, 225, 203, 0.18);
-    color: #0F6E56;
-    border-color: rgba(159, 225, 203, 0.55);
-  }
-  :global(.dark .tag-teal) {
-    background: rgba(4, 52, 44, 0.6);
-    color: #9FE1CB;
-    border-color: rgba(15, 110, 86, 0.6);
-  }
-
-  :global(.tag-red) {
-    background: rgba(247, 193, 193, 0.18);
-    color: #A32D2D;
-    border-color: rgba(247, 193, 193, 0.55);
-  }
-  :global(.dark .tag-red) {
-    background: rgba(80, 19, 19, 0.6);
-    color: #F7C1C1;
-    border-color: rgba(163, 45, 45, 0.6);
-  }
-
-  :global(.tag-blue) {
-    background: rgba(181, 212, 244, 0.18);
-    color: #185FA5;
-    border-color: rgba(181, 212, 244, 0.55);
-  }
-  :global(.dark .tag-blue) {
-    background: rgba(4, 44, 83, 0.6);
-    color: #B5D4F4;
-    border-color: rgba(24, 95, 165, 0.6);
-  }
-
-  :global(.tag-green) {
-    background: rgba(192, 221, 151, 0.18);
-    color: #3B6D11;
-    border-color: rgba(192, 221, 151, 0.55);
-  }
-  :global(.dark .tag-green) {
-    background: rgba(23, 52, 4, 0.6);
-    color: #C0DD97;
-    border-color: rgba(59, 109, 17, 0.6);
-  }
-
-  :global(.tag-purple) {
-    background: rgba(206, 203, 246, 0.18);
-    color: #534AB7;
-    border-color: rgba(206, 203, 246, 0.55);
-  }
-  :global(.dark .tag-purple) {
-    background: rgba(38, 33, 92, 0.6);
-    color: #CECBF6;
-    border-color: rgba(83, 74, 183, 0.6);
-  }
-
-  :global(.tag-gray) {
-    background: rgba(211, 209, 199, 0.18);
-    color: #5F5E5A;
-    border-color: rgba(211, 209, 199, 0.55);
-  }
-  :global(.dark .tag-gray) {
-    background: rgba(44, 44, 42, 0.6);
-    color: #D3D1C7;
-    border-color: rgba(95, 94, 90, 0.6);
+  :global(.tag) {
+    font-family: var(--font-mono); font-size: 10.5px; line-height: 1.5;
+    padding: 0.125rem 0.5rem; border-radius: 0.125rem;
+    border-width: 1px; border-style: solid;
   }
 </style>

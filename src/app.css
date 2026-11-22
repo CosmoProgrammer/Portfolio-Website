@@ -98,3 +98,88 @@ body {
   white-space: nowrap;
   direction: ltr;
 }
+
+/* Tag colours (moved from the About page so they apply everywhere) */
+/* Tag color variants - defined here so Tailwind purge doesn't strip them */
+
+  .tag-amber {
+    background: rgba(250, 199, 117, 0.18);
+    color: #854F0B;
+    border-color: rgba(250, 199, 117, 0.55);
+  }
+  .dark .tag-amber {
+    background: rgba(65, 36, 2, 0.6);
+    color: #FAC775;
+    border-color: rgba(133, 79, 11, 0.6);
+  }
+
+  .tag-teal {
+    background: rgba(159, 225, 203, 0.18);
+    color: #0F6E56;
+    border-color: rgba(159, 225, 203, 0.55);
+  }
+  .dark .tag-teal {
+    background: rgba(4, 52, 44, 0.6);
+    color: #9FE1CB;
+    border-color: rgba(15, 110, 86, 0.6);
+  }
+
+  .tag-red {
+    background: rgba(247, 193, 193, 0.18);
+    color: #A32D2D;
+    border-color: rgba(247, 193, 193, 0.55);
+  }
+  .dark .tag-red {
+    background: rgba(80, 19, 19, 0.6);
+    color: #F7C1C1;
+    border-color: rgba(163, 45, 45, 0.6);
+  }
+
+  .tag-blue {
+    background: rgba(181, 212, 244, 0.18);
+    color: #185FA5;
+    border-color: rgba(181, 212, 244, 0.55);
+  }
+  .dark .tag-blue {
+    background: rgba(4, 44, 83, 0.6);
+    color: #B5D4F4;
+    border-color: rgba(24, 95, 165, 0.6);
+  }
+
+  .tag-green {
+    background: rgba(192, 221, 151, 0.18);
+    color: #3B6D11;
+    border-color: rgba(192, 221, 151, 0.55);
+  }
+  .dark .tag-green {
+    background: rgba(23, 52, 4, 0.6);
+    color: #C0DD97;
+    border-color: rgba(59, 109, 17, 0.6);
+  }
+
+  .tag-purple {
+    background: rgba(206, 203, 246, 0.18);
+    color: #534AB7;
+    border-color: rgba(206, 203, 246, 0.55);
+  }
+  .dark .tag-purple {
+    background: rgba(38, 33, 92, 0.6);
+    color: #CECBF6;
+    border-color: rgba(83, 74, 183, 0.6);
+  }
+
+  .tag-gray {
+    background: rgba(211, 209, 199, 0.18);
+    color: #5F5E5A;
+    border-color: rgba(211, 209, 199, 0.55);
+  }
+  .dark .tag-gray {
+    background: rgba(44, 44, 42, 0.6);
+    color: #D3D1C7;
+    border-color: rgba(95, 94, 90, 0.6);
+  }
+
+/* Emphasis inside body text: brighter colour, medium weight (the site's link style) */
+.emph strong { font-weight: 600; color: var(--color-text-light); }
+.dark .emph strong { color: var(--color-text-dark); }
+.emph em { color: inherit; }
