@@ -250,7 +250,7 @@
                   <h3 class="font-sans text-base md:text-[1.05rem] font-semibold leading-snug group-hover:text-subtext-light dark:group-hover:text-subtext-dark transition-colors">{entry.title}</h3>
                   {#if entry.period}<span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark whitespace-nowrap mt-1">{entry.period}</span>{/if}
                 </div>
-                <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark mb-3"><em>{entry.role}</em></p>
+                <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark mb-3">{entry.role}</p>
                 {#if entry.tags?.length}
                   <div class="flex flex-wrap gap-1.5 mb-3">
                     {#each entry.tags as tag}<span class="tag {tagColor[tag] ?? 'tag-gray'}">{tag}</span>{/each}
@@ -268,7 +268,7 @@
                 <h3 class="font-sans text-base md:text-[1.05rem] font-semibold leading-snug">{entry.title}</h3>
                 {#if entry.period}<span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark whitespace-nowrap mt-1">{entry.period}</span>{/if}
               </div>
-              <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark {entry.description || entry.bullets || entry.tags?.length ? 'mb-3' : ''}"><em>{entry.role}</em>{#if entry.location} · {entry.location.replace(/[()]/g, '').trim()}{/if}</p>
+              <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark {entry.description || entry.bullets || entry.tags?.length ? 'mb-3' : ''}">{entry.role}{#if entry.location} · {entry.location.replace(/[()]/g, '').trim()}{/if}</p>
               {#if entry.tags?.length}
                 <div class="flex flex-wrap gap-1.5 mb-3">
                   {#each entry.tags as tag}<span class="tag {tagColor[tag] ?? 'tag-gray'}">{tag}</span>{/each}
