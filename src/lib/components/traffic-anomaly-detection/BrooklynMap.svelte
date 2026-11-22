@@ -152,7 +152,7 @@
   <div class="relative w-full aspect-4/3 border-b border-border-light dark:border-border-dark">
     <div class="absolute top-6 left-6 z-10 pointer-events-none max-w-[60%]">
       <h3 class="font-display text-2xl text-ink font-medium">Zone Activity</h3>
-      <div class="font-mono text-xs text-subtext-light uppercase tracking-widest mt-1 mb-3">
+      <div class="font-mono text-xs text-subtext-light dark:text-subtext-dark uppercase tracking-widest mt-1 mb-3">
         {selectedDay} • {formatHour(selectedHour)}
       </div>
       
@@ -233,13 +233,13 @@
   <div class="p-4 bg-gray-50/50 dark:bg-white/5 flex flex-col gap-3">
     
     <div class="flex flex-wrap items-center gap-2 border-b border-border-light/50 dark:border-border-dark/50 pb-3">
-      <span class="text-[10px] font-mono uppercase tracking-widest text-subtext-light mr-1">Moments:</span>
+      <span class="text-[10px] font-mono uppercase tracking-widest text-subtext-light dark:text-subtext-dark mr-1">Moments:</span>
       {#each chapters as chapter}
         <button 
           class="px-2.5 py-1 text-[11px] font-medium rounded border transition-all
           {activeChapter === chapter 
             ? 'bg-blue-100 border-blue-200 text-blue-700 dark:bg-blue-900/30 dark:border-blue-800 dark:text-blue-300 shadow-sm' 
-            : 'bg-white dark:bg-transparent border-gray-200 dark:border-gray-700 text-subtext-light hover:border-blue-300 hover:text-blue-600'}"
+            : 'bg-white dark:bg-transparent border-gray-200 dark:border-gray-700 text-subtext-light dark:text-subtext-dark hover:border-blue-300 hover:text-blue-600'}"
           on:click={() => selectChapter(chapter)}
         >
           {chapter.label}
@@ -255,7 +255,7 @@
             class="px-3 py-1 text-xs font-medium rounded-md transition-all capitalize
             {selectedDay === day 
               ? 'bg-white dark:bg-black text-ink shadow-sm' 
-              : 'text-subtext-light hover:text-ink'}"
+              : 'text-subtext-light dark:text-subtext-dark hover:text-ink'}"
             on:click={() => { if(isPlaying) togglePlay(); selectedDay = day; }}
           >
             {day}
@@ -277,7 +277,7 @@
           {/if}
         </button>
 
-        <span class="font-mono text-[10px] text-subtext-light w-8 text-right">12AM</span>
+        <span class="font-mono text-[10px] text-subtext-light dark:text-subtext-dark w-8 text-right">12AM</span>
         <input
           type="range"
           min="0"
@@ -286,7 +286,7 @@
           bind:value={selectedHour}
           class="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-600 hover:accent-blue-700"
         />
-        <span class="font-mono text-[10px] text-subtext-light w-8">11PM</span>
+        <span class="font-mono text-[10px] text-subtext-light dark:text-subtext-dark w-8">11PM</span>
       </div>
     </div>
   </div>

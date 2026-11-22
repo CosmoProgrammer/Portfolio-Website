@@ -70,7 +70,7 @@
               : method.status === 'warn'
                 ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 shadow-sm'
                 : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 shadow-sm'
-            : 'bg-gray-100 dark:bg-gray-800 text-subtext-light hover:bg-gray-200 dark:hover:bg-gray-700'}"
+            : 'bg-gray-100 dark:bg-gray-800 text-subtext-light dark:text-subtext-dark hover:bg-gray-200 dark:hover:bg-gray-700'}"
         on:click={() => activeMethod = method.id}
       >
         {method.title}
@@ -91,7 +91,7 @@
           <div class="flex justify-between items-center px-4 py-3 border-b border-border-light/50 dark:border-border-dark/50 bg-gray-50/50 dark:bg-white/5">
             <div>
               <h3 class="font-display text-lg font-medium text-ink">{method.title}</h3>
-              <p class="text-xs text-subtext-light">{method.subtitle}</p>
+              <p class="text-xs text-subtext-light dark:text-subtext-dark">{method.subtitle}</p>
             </div>
             <span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wide
               {method.status === 'fail' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' : 
@@ -147,7 +147,7 @@
                     x={xScale(t)} 
                     y={15} 
                     text-anchor="middle" 
-                    class="text-[9px] font-mono fill-subtext-light"
+                    class="text-[9px] font-mono fill-subtext-light dark:fill-subtext-dark"
                   >
                     {d3.timeFormat('%b %d')(t)}
                   </text>
@@ -157,19 +157,19 @@
           </div>
           
           <div class="flex flex-wrap gap-x-6 gap-y-2 px-4 pb-4 justify-center border-t border-border-light/30 dark:border-border-dark/30 pt-3">
-            <div class="flex items-center gap-2 text-[10px] text-subtext-light font-mono">
+            <div class="flex items-center gap-2 text-[10px] text-subtext-light dark:text-subtext-dark font-mono">
               <svg width="20" height="2" class="overflow-visible"><line x1="0" y1="1" x2="20" y2="1" class="stroke-gray-800 dark:stroke-gray-200" stroke-width="1.5" /></svg>
               <span>Traffic</span>
             </div>
-            <div class="flex items-center gap-2 text-[10px] text-subtext-light font-mono">
+            <div class="flex items-center gap-2 text-[10px] text-subtext-light dark:text-subtext-dark font-mono">
               <svg width="20" height="2" class="overflow-visible"><line x1="0" y1="1" x2="20" y2="1" class="stroke-gray-400 dark:stroke-gray-500" stroke-width="1.5" stroke-dasharray="3 3" /></svg>
               <span>Baseline</span>
             </div>
-            <div class="flex items-center gap-2 text-[10px] text-subtext-light font-mono">
+            <div class="flex items-center gap-2 text-[10px] text-subtext-light dark:text-subtext-dark font-mono">
               <div class="w-3 h-3 rounded bg-blue-500/20 border border-blue-500/30"></div>
               <span>Game Time</span>
             </div>
-            <div class="flex items-center gap-2 text-[10px] text-subtext-light font-mono">
+            <div class="flex items-center gap-2 text-[10px] text-subtext-light dark:text-subtext-dark font-mono">
               <div class="w-2 h-2 rounded-full bg-red-500 shadow-sm"></div>
               <span>Anomaly</span>
             </div>

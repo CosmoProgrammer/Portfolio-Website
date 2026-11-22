@@ -130,10 +130,10 @@
 
 <div class="my-16 flex flex-col items-center not-prose w-full max-w-175 mx-auto">
   
-  <div class="w-full flex justify-between items-center mb-2 px-1">
+  <div class="w-full flex flex-wrap gap-2 justify-between items-center mb-2 px-1">
     <div class="px-3 py-1.5 text-xs font-mono">
-      <span class="text-subtext-light uppercase tracking-wider mr-2">Status:</span>
-      <span class="font-bold text-blue-600 dark:text-blue-400 min-w-45 inline-block">{statusText}</span>
+      <span class="text-subtext-light dark:text-subtext-dark uppercase tracking-wider mr-2">Status:</span>
+      <span class="font-bold text-blue-600 dark:text-blue-400 sm:min-w-45 inline-block">{statusText}</span>
     </div>
 
     <button 

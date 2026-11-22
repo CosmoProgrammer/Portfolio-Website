@@ -114,7 +114,7 @@
     {#each cases as c, i}
       <button 
         class="group relative px-6 py-4 text-xs font-bold font-mono uppercase tracking-widest whitespace-nowrap transition-colors
-        {activeTab === i ? 'text-ink' : 'text-subtext-light hover:text-ink'}"
+        {activeTab === i ? 'text-ink' : 'text-subtext-light dark:text-subtext-dark hover:text-ink'}"
         on:click={() => activeTab = i}
       >
         {c.tabLabel}
@@ -134,7 +134,7 @@
           <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-4 mb-3">
             <div>
               <h3 class="font-display text-2xl font-bold text-ink tracking-tight">{cases[activeTab].title}</h3>
-              <div class="text-xs font-mono text-subtext-light mt-1 uppercase tracking-wider">{cases[activeTab].date}</div>
+              <div class="text-xs font-mono text-subtext-light dark:text-subtext-dark mt-1 uppercase tracking-wider">{cases[activeTab].date}</div>
             </div>
           </div>
 

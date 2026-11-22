@@ -166,7 +166,7 @@
         class="px-4 py-2 text-sm font-medium rounded-lg transition-all
           {activeChart === 'zone' 
             ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300 shadow-sm' 
-            : 'bg-gray-100 dark:bg-gray-800 text-subtext-light hover:bg-gray-200 dark:hover:bg-gray-700'}"
+            : 'bg-gray-100 dark:bg-gray-800 text-subtext-light dark:text-subtext-dark hover:bg-gray-200 dark:hover:bg-gray-700'}"
         on:click={() => activeChart = 'zone'}
       >
         Park Slope (Zone 181)
@@ -175,7 +175,7 @@
         class="px-4 py-2 text-sm font-medium rounded-lg transition-all
           {activeChart === 'total' 
             ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 shadow-sm' 
-            : 'bg-gray-100 dark:bg-gray-800 text-subtext-light hover:bg-gray-200 dark:hover:bg-gray-700'}"
+            : 'bg-gray-100 dark:bg-gray-800 text-subtext-light dark:text-subtext-dark hover:bg-gray-200 dark:hover:bg-gray-700'}"
         on:click={() => activeChart = 'total'}
       >
         All Zones (Aggregated)
@@ -184,7 +184,7 @@
         class="px-4 py-2 text-sm font-medium rounded-lg transition-all
           {activeChart === 'subway' 
             ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 shadow-sm' 
-            : 'bg-gray-100 dark:bg-gray-800 text-subtext-light hover:bg-gray-200 dark:hover:bg-gray-700'}"
+            : 'bg-gray-100 dark:bg-gray-800 text-subtext-light dark:text-subtext-dark hover:bg-gray-200 dark:hover:bg-gray-700'}"
         on:click={() => activeChart = 'subway'}
       >
         Subway Ridership
@@ -204,7 +204,7 @@
         <div class="bg-paper border border-border-light dark:border-border-dark rounded-xl overflow-hidden shadow-lg h-full flex flex-col">
           <div class="p-4 border-b border-border-light/50 dark:border-border-dark/50">
             <h3 class="font-display text-xl font-medium">Aggregated Traffic Inflow</h3>
-            <p class="text-sm text-subtext-light">Game nights push evening taxi demand 15-20% above baseline, with the surge starting around 6 PM.</p>
+            <p class="text-sm text-subtext-light dark:text-subtext-dark">Game nights push evening taxi demand 15-20% above baseline, with the surge starting around 6 PM.</p>
           </div>
           
           <div 
@@ -224,7 +224,7 @@
 
               <g>
                 {#each [0, 6, 12, 18, 23] as hour}
-                  <text x={xScale(hour)} y={height - 10} text-anchor="middle" class="text-[10px] font-mono fill-subtext-light">
+                  <text x={xScale(hour)} y={height - 10} text-anchor="middle" class="text-[10px] font-mono fill-subtext-light dark:fill-subtext-dark">
                     {formatHour(hour)}
                   </text>
                 {/each}
@@ -268,8 +268,8 @@
                   <span class="text-blue-600 font-bold">Game Day:</span>
                   <span class="text-right">{gameVal}</span>
                   
-                  <span class="text-subtext-light">Baseline:</span>
-                  <span class="text-right text-subtext-light">{baseVal}</span>
+                  <span class="text-subtext-light dark:text-subtext-dark">Baseline:</span>
+                  <span class="text-right text-subtext-light dark:text-subtext-dark">{baseVal}</span>
                   
                   <span class="col-span-2 border-t border-gray-100 dark:border-gray-800 mt-1 pt-1 flex justify-between">
                     <span>Diff:</span>
@@ -286,7 +286,7 @@
           <div class="flex justify-center gap-6 p-3 border-t border-border-light/50 dark:border-border-dark/50 text-xs font-mono">
             <div class="flex items-center gap-2">
               <div class="w-4 h-0.5 bg-gray-400 border-t-2 border-dashed border-gray-400"></div>
-              <span class="text-subtext-light">Baseline</span>
+              <span class="text-subtext-light dark:text-subtext-dark">Baseline</span>
             </div>
             <div class="flex items-center gap-2">
               <div class="w-4 h-1 bg-blue-600 rounded-full"></div>
@@ -306,7 +306,7 @@
         <div class="bg-paper border border-border-light dark:border-border-dark rounded-xl overflow-hidden shadow-lg h-full flex flex-col">
           <div class="p-4 border-b border-border-light/50 dark:border-border-dark/50">
             <h3 class="font-display text-xl font-medium">Localized Anomaly: Park Slope (Zone 181)</h3>
-            <p class="text-sm text-subtext-light">Zone 181 shows a disproportionate spike compared to the city-wide average.</p>
+            <p class="text-sm text-subtext-light dark:text-subtext-dark">Zone 181 shows a disproportionate spike compared to the city-wide average.</p>
           </div>
           
           <div 
@@ -326,7 +326,7 @@
 
               <g>
                 {#each [0, 6, 12, 18, 23] as hour}
-                  <text x={xScale(hour)} y={height - 10} text-anchor="middle" class="text-[10px] font-mono fill-subtext-light">
+                  <text x={xScale(hour)} y={height - 10} text-anchor="middle" class="text-[10px] font-mono fill-subtext-light dark:fill-subtext-dark">
                     {formatHour(hour)}
                   </text>
                 {/each}
@@ -369,8 +369,8 @@
                   <span class="text-orange-600 font-bold">Game Day:</span>
                   <span class="text-right">{gameVal}</span>
                   
-                  <span class="text-subtext-light">Baseline:</span>
-                  <span class="text-right text-subtext-light">{baseVal}</span>
+                  <span class="text-subtext-light dark:text-subtext-dark">Baseline:</span>
+                  <span class="text-right text-subtext-light dark:text-subtext-dark">{baseVal}</span>
                   
                   <span class="col-span-2 border-t border-gray-100 dark:border-gray-800 mt-1 pt-1 flex justify-between">
                     <span>Diff:</span>
@@ -387,7 +387,7 @@
           <div class="flex justify-center gap-6 p-3 border-t border-border-light/50 dark:border-border-dark/50 text-xs font-mono">
             <div class="flex items-center gap-2">
               <div class="w-4 h-0.5 bg-gray-400 border-t-2 border-dashed border-gray-400"></div>
-              <span class="text-subtext-light">Baseline</span>
+              <span class="text-subtext-light dark:text-subtext-dark">Baseline</span>
             </div>
             <div class="flex items-center gap-2">
               <div class="w-4 h-1 bg-orange-600 rounded-full"></div>
@@ -407,7 +407,7 @@
         <div class="bg-paper border border-border-light dark:border-border-dark rounded-xl overflow-hidden shadow-lg h-full flex flex-col">
           <div class="p-4 border-b border-border-light/50 dark:border-border-dark/50">
             <h3 class="font-display text-xl font-medium">Subway Ridership: Atlantic Av-Barclays Ctr</h3>
-            <p class="text-sm text-subtext-light">The post-game exodus creates a 3x spike in subway entries at 8-10 PM.</p>
+            <p class="text-sm text-subtext-light dark:text-subtext-dark">The post-game exodus creates a 3x spike in subway entries at 8-10 PM.</p>
             <p class="text-xs text-amber-600 dark:text-amber-400 mt-1 italic">
               ⚠ Note: MTA data only captures station entries (people leaving events), not exits (arrivals).
             </p>
@@ -430,7 +430,7 @@
 
               <g>
                 {#each [0, 6, 12, 18, 23] as hour}
-                  <text x={xScale(hour)} y={height - 10} text-anchor="middle" class="text-[10px] font-mono fill-subtext-light">
+                  <text x={xScale(hour)} y={height - 10} text-anchor="middle" class="text-[10px] font-mono fill-subtext-light dark:fill-subtext-dark">
                     {formatHour(hour)}
                   </text>
                 {/each}
@@ -474,8 +474,8 @@
                   <span class="text-emerald-600 font-bold">Game Day:</span>
                   <span class="text-right">{gameVal}</span>
                   
-                  <span class="text-subtext-light">Baseline:</span>
-                  <span class="text-right text-subtext-light">{baseVal}</span>
+                  <span class="text-subtext-light dark:text-subtext-dark">Baseline:</span>
+                  <span class="text-right text-subtext-light dark:text-subtext-dark">{baseVal}</span>
                   
                   <span class="col-span-2 border-t border-gray-100 dark:border-gray-800 mt-1 pt-1 flex justify-between">
                     <span>Diff:</span>
@@ -492,7 +492,7 @@
           <div class="flex justify-center gap-6 p-3 border-t border-border-light/50 dark:border-border-dark/50 text-xs font-mono">
             <div class="flex items-center gap-2">
               <div class="w-4 h-0.5 bg-gray-400 border-t-2 border-dashed border-gray-400"></div>
-              <span class="text-subtext-light">Baseline</span>
+              <span class="text-subtext-light dark:text-subtext-dark">Baseline</span>
             </div>
             <div class="flex items-center gap-2">
               <div class="w-4 h-1 bg-emerald-500 rounded-full"></div>
