@@ -172,17 +172,17 @@
   <div class="mt-6 flex flex-wrap items-center gap-2">
     <span class="font-mono text-[10.5px] uppercase tracking-widest text-subtext-light dark:text-subtext-dark mr-2">Selected work</span>
     <button type="button" onclick={() => goTo('paper')} class="pill">
-      <span class="font-display text-sm">Paper</span>
+      <span class="font-sans text-sm font-medium">Paper</span>
       <span class="font-mono text-[10px] uppercase tracking-widest">01</span>
     </button>
     {#each tabs as t}
       <button type="button" onclick={() => openTab(t.id)} class="pill">
-        <span class="font-display text-sm">{t.label}</span>
+        <span class="font-sans text-sm font-medium">{t.label}</span>
         <span class="font-mono text-[10px] uppercase tracking-widest">{String(byId(t.id).entries.length).padStart(2, '0')}</span>
       </button>
     {/each}
     <button type="button" onclick={() => goTo('background')} class="pill">
-      <span class="font-display text-sm">Background</span>
+      <span class="font-sans text-sm font-medium">Background</span>
       <span class="font-mono text-[10px] uppercase tracking-widest">03</span>
     </button>
   </div>
@@ -247,7 +247,7 @@
             {#if entry.href}
               <a href={entry.href} class="block">
                 <div class="flex justify-between items-start gap-4 mb-1">
-                  <h3 class="font-display text-lg font-medium leading-snug group-hover:text-subtext-light dark:group-hover:text-subtext-dark transition-colors">{entry.title}</h3>
+                  <h3 class="font-sans text-base md:text-[1.05rem] font-semibold leading-snug group-hover:text-subtext-light dark:group-hover:text-subtext-dark transition-colors">{entry.title}</h3>
                   {#if entry.period}<span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark whitespace-nowrap mt-1">{entry.period}</span>{/if}
                 </div>
                 <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark mb-3"><em>{entry.role}</em></p>
@@ -265,7 +265,7 @@
               </a>
             {:else}
               <div class="flex justify-between items-start gap-4 mb-1">
-                <h3 class="font-display text-lg font-medium leading-snug">{entry.title}</h3>
+                <h3 class="font-sans text-base md:text-[1.05rem] font-semibold leading-snug">{entry.title}</h3>
                 {#if entry.period}<span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark whitespace-nowrap mt-1">{entry.period}</span>{/if}
               </div>
               <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark {entry.description || entry.bullets || entry.tags?.length ? 'mb-3' : ''}"><em>{entry.role}</em>{#if entry.location} · {entry.location.replace(/[()]/g, '').trim()}{/if}</p>
@@ -289,19 +289,19 @@
   <div class="grid gap-3 md:grid-cols-2">
     <article class="card-sm md:col-span-2">
       <div class="flex flex-wrap justify-between items-baseline gap-x-4 gap-y-1">
-        <span class="text-[0.95rem] leading-snug">BITS Pilani, Hyderabad Campus · BE Computer Science</span>
+        <span class="font-sans text-[0.95rem] font-semibold leading-snug">BITS Pilani, Hyderabad Campus · BE Computer Science</span>
         <span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark">CGPA <strong class="text-text-light dark:text-text-dark">8.66</strong> · 2024 – 2028 (expected)</span>
       </div>
     </article>
     <article class="card-sm">
       <div class="flex flex-col gap-1">
-        <span class="text-[0.95rem] leading-snug">IASc–INSA–NASI Summer Research Fellowship</span>
+        <span class="font-sans text-[0.95rem] font-semibold leading-snug">IASc–INSA–NASI Summer Research Fellowship</span>
         <span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark">2026 · placed at IIT Madras</span>
       </div>
     </article>
     <article class="card-sm">
       <div class="flex flex-col gap-1">
-        <span class="text-[0.95rem] leading-snug">IIIT Bangalore SRIP</span>
+        <span class="font-sans text-[0.95rem] font-semibold leading-snug">IIIT Bangalore SRIP</span>
         <span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark">2026 · selected, declined for IISc</span>
       </div>
     </article>
