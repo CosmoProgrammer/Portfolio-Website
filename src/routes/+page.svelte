@@ -60,7 +60,7 @@
   <ul class="space-y-5" role="list">
     <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
       <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Nov 2026</span>
-      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Started my <strong>IASc–INSA–NASI Summer Research Fellowship</strong> with <em>Prof. N. R. Vadlamani</em> at <strong>IIT Madras</strong>, putting in-situ visualisation into the group's CFD solver.</p>
+      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Started my <strong>IASc–INSA–NASI Summer Research Fellowship</strong> with <em>Prof. N. R. Vadlamani</em> at <a href="https://www.iitm.ac.in/" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap" target="_blank" rel="noopener noreferrer">IIT Madras</a>, putting in-situ visualisation into the group's CFD solver.</p>
     </li>
     <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
       <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Oct 2026</span>
@@ -68,15 +68,15 @@
     </li>
     <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
       <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Aug 2026</span>
-      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Began collaborating with <strong>Issquared Inc.</strong> on the packet-processing fast path of a high-throughput router.</p>
+      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Began collaborating with <a href="https://www.issquaredinc.com/" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap" target="_blank" rel="noopener noreferrer">Issquared Inc.</a> on the packet-processing fast path of a high-throughput router.</p>
     </li>
     <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
       <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Aug 2026</span>
-      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">I'll be interning at <strong>Teradata</strong> in summer 2027.</p>
+      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">I'll be interning at <a href="https://www.teradata.com/" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap" target="_blank" rel="noopener noreferrer">Teradata</a> in summer 2027.</p>
     </li>
     <li class="grid grid-cols-[4.75rem_1fr] sm:grid-cols-[5.5rem_1fr] gap-x-4 items-baseline">
       <span class="font-mono text-xs text-subtext-light dark:text-subtext-dark">Jun 2026</span>
-      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Spent the summer at <strong>IISc Bengaluru (RBCCPS)</strong> with <em>Prof. Pandarasamy Arjunan</em>, on federated multi-task learning for building energy data.</p>
+      <p class="emph text-[0.95rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">Spent the summer at <a href="https://iisc.ac.in/" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap" target="_blank" rel="noopener noreferrer">IISc Bengaluru (RBCCPS)</a> with <em>Prof. Pandarasamy Arjunan</em>, on federated multi-task learning for building energy data.</p>
     </li>
   </ul>
 </section>

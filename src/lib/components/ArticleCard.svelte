@@ -15,7 +15,7 @@
       <span aria-hidden="true">·</span>
       <span>{readTime}</span>
     </div>
-    <h3 class="font-display text-xl font-medium leading-snug mb-2 group-hover:text-subtext-light dark:group-hover:text-subtext-dark transition-colors">
+    <h3 class="font-sans text-base md:text-lg font-semibold leading-snug mb-2 group-hover:text-subtext-light dark:group-hover:text-subtext-dark transition-colors">
       {title}
     </h3>
     <p class="text-sm text-subtext-light dark:text-subtext-dark leading-relaxed line-clamp-2">

@@ -165,8 +165,8 @@
   <div class="emph prose dark:prose-invert text-[0.95rem] md:text-[1rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">
     <p class="mb-4">I'm a third-year CS undergrad at <a href="https://www.bits-pilani.ac.in/hyderabad/" target="_blank" rel="noopener noreferrer" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap">BITS Pilani, Hyderabad</a>. I first got into Machine Learning in second year, but came across GNNs a bit later while trying to work with graphical data for a project.</p>
     <p class="mb-4">That led me to <strong>geometric deep learning</strong>: the idea that the structure and symmetries in data should help the model, not get engineered away in preprocessing. It's less "here's a bigger model" and more (in my opinion) a better way to think about what a model should know or care about.</p>
-    <p class="mb-4">Right now most of my time goes into <strong>multi-agent RL</strong>. With <em>Prof. Paresh Saxena</em> I've been looking at shared deep Q-learners that learn a good offloading policy but then lose it, and at what stops that from happening. I also like working with systems; currently I'm building a <strong>packet-processing fast path</strong> for a router at <strong>Issquared</strong>, and putting <strong>in-situ visualisation</strong> into a CFD solver at <strong>IIT Madras</strong>.</p>
-    <p class="mb-4">Next summer I'll be at <strong>Teradata</strong> as a software engineering intern.</p>
+    <p class="mb-4">Right now most of my time goes into <strong>multi-agent RL</strong>. With <em>Prof. Paresh Saxena</em> I've been looking at shared deep Q-learners that learn a good offloading policy but then lose it, and at what stops that from happening. I also like working with systems; currently I'm building a <strong>packet-processing fast path</strong> for a router at <a href="https://www.issquaredinc.com/" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap" target="_blank" rel="noopener noreferrer">Issquared</a>, and putting <strong>in-situ visualisation</strong> into a CFD solver at <a href="https://www.iitm.ac.in/" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap" target="_blank" rel="noopener noreferrer">IIT Madras</a>.</p>
+    <p class="mb-4">Next summer I'll be at <a href="https://www.teradata.com/" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline whitespace-nowrap" target="_blank" rel="noopener noreferrer">Teradata</a> as a software engineering intern.</p>
   </div>
 
   <div class="mt-6 flex flex-wrap items-center gap-2">
@@ -203,7 +203,7 @@
   <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Paper</h2>
   <article class="card">
     <p class="font-mono text-[10.5px] uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-2">Under review · AAMAS 2027</p>
-    <h3 class="font-display text-lg font-medium leading-snug mb-1"><em>Multi-agent deep RL for computation offloading in satellite-edge networks.</em></h3>
+    <h3 class="font-sans text-base md:text-[1.05rem] font-semibold leading-snug mb-1">Multi-agent deep RL for computation offloading in satellite-edge networks</h3>
     <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark mb-3"><strong class="text-text-light dark:text-text-dark">Anirudh M</strong>, Chandrasekhar V, Paresh Saxena</p>
     <div class="flex flex-wrap gap-1.5 mb-3">
       <span class="tag tag-red">Reinforcement learning</span>
@@ -312,8 +312,8 @@
   .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
   .points li { position: relative; padding-left: 1rem; }
   .points li::before {
-    content: ''; position: absolute; left: 0.15rem; top: 0.68em;
-    width: 0.3rem; height: 1px; background: currentColor; opacity: 0.6;
+    content: ''; position: absolute; left: 0.2rem; top: 0.6em;
+    width: 4px; height: 4px; border-radius: 9999px; background: currentColor; opacity: 0.55;
   }
 
   .card {
