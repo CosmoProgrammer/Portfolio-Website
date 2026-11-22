@@ -25,7 +25,7 @@
         
         <p class="mb-4">At 1:00 AM on a Thursday morning, thousands tried to leave simultaneously, creating gridlock. Model D saw this as a massive traffic surge (Actual &gt; Predicted). Models A and B saw cars barely moving and interpreted this as "low traffic", confusing speed with volume.</p>
         
-        <div class="my-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-lg text-sm text-ink/80">
+        <div class="my-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-lg text-sm text-subtext-light dark:text-subtext-dark">
           <span class="font-bold text-blue-600 dark:text-blue-400 block mb-1 uppercase text-xs tracking-wider">For an Uber Driver</span>
           If you accepted a pickup request just before the concert ended, Google Maps might show clear roads. A correct, early warning (like from Model D) routes you around the congestion, saving time and fuel.
         </div>
@@ -154,7 +154,7 @@
           </div>
         </div>
 
-        <div class="text-ink/90 leading-7 text-base font-normal">
+        <div class="text-subtext-light dark:text-subtext-dark leading-7 text-base font-normal">
           
           <div 
             class="

@@ -37,15 +37,32 @@
 
 </script>
 
+<svelte:head>
+  <title>Anirudh M</title>
+  <meta name="description" content="Third-year CS student at BITS Pilani, Hyderabad, working on graph ML and reinforcement learning." />
+  <link rel="canonical" href="https://voidemerald.vercel.app/" />
+</svelte:head>
+
 <section class="mb-24">
   <h1 class="font-display text-4xl md:text-5xl font-medium mb-8 leading-tight">
-    Hi, I'm Anirudh. <br />
+    Hi! I'm Anirudh.
   </h1>
   <div class="prose dark:prose-invert prose-lg text-subtext-light dark:text-subtext-dark leading-relaxed font-light">
     <p class="mb-6">
-      I'm a second-year CS student at <a href="https://www.bits-pilani.ac.in/hyderabad/" target="_blank" rel="noopener noreferrer" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline">BITS Pilani, Hyderabad Campus</a>. These days, you can find me watching 2 hour video essays on Elder Scrolls lore.
+      I'm a third-year Computer Science student at <a href="https://www.bits-pilani.ac.in/hyderabad/" target="_blank" rel="noopener noreferrer" class="text-text-light dark:text-text-dark font-medium hover-underline no-underline"><strong>BITS Pilani, Hyderabad Campus</strong></a>. My research interests include <strong>graph ML</strong> and <strong>reinforcement learning</strong>. When bored, you can find me watching 2-hour video essays on Elder Scrolls lore.
     </p>
   </div>
+</section>
+
+<section class="mb-20">
+  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-8">News</h2>
+  <ul class="space-y-3 text-sm text-subtext-light dark:text-subtext-dark leading-relaxed" role="list">
+    <li><strong>Nov 2026:</strong> Started my <strong>IASc–INSA–NASI Summer Research Fellowship</strong> with <em>Prof. N. R. Vadlamani</em> at <strong>IIT Madras</strong>, putting in-situ visualisation into the group's CFD solver.</li>
+    <li><strong>Oct 2026:</strong> Submitted my first paper, as first author, to <strong>AAMAS 2027</strong> (with <em>Chandrasekhar V</em> and <em>Prof. Paresh Saxena</em>).</li>
+    <li><strong>Aug 2026:</strong> Began collaborating with <strong>Issquared Inc.</strong> on the packet-processing fast path of a high-throughput router.</li>
+    <li><strong>Aug 2026:</strong> I'll be interning at <strong>Teradata</strong> in summer 2027.</li>
+    <li><strong>Jun 2026:</strong> Spent the summer at <strong>IISc Bengaluru (RBCCPS)</strong> with <em>Prof. Pandarasamy Arjunan</em>, on federated multi-task learning for building energy data.</li>
+  </ul>
 </section>
 
 <section class="mb-20">
@@ -61,7 +78,7 @@
           <p class="text-subtext-light dark:text-subtext-dark mb-3 line-clamp-2">
             {article.excerpt}
           </p>
-          <div class="flex items-center gap-3 text-xs font-mono text-subtext-light/60 dark:text-subtext-dark/60">
+          <div class="flex items-center gap-3 text-xs font-mono text-subtext-light dark:text-subtext-dark">
             <span>{article.date}</span>
             <span>•</span>
             <span>{article.readTime}</span>
@@ -71,12 +88,12 @@
     {/each}
 
     {#if articles.length === 0}
-      <p class="text-subtext-light/50 italic text-sm">No articles found yet.</p>
+      <p class="text-subtext-light dark:text-subtext-dark italic text-sm">No articles found yet.</p>
     {/if}
   </div>
 
   <div class="mt-8">
-    <a class="inline-flex items-center gap-1 text-sm font-medium border-b border-black dark:border-white pb-0.5 hover:opacity-60 transition-opacity" href="/blog">
+    <a class="inline-flex items-center gap-1 text-sm font-medium border-b border-black dark:border-white pb-0.5 hover:opacity-70 transition-opacity" href="/blog">
       View Archive <span class="material-icons text-sm" style="font-size: 14px;">arrow_forward</span>
     </a>
   </div>

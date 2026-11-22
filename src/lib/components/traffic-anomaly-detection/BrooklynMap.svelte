@@ -186,7 +186,6 @@
               dy=".35em"
               class="font-sans text-[10px] font-medium pointer-events-none select-none transition-colors duration-200"
               fill={getTextColor(val)} 
-              style={getTextColor(val) === 'white' ? 'opacity: 0.9' : ''}
             >
               {feature.properties.id}
             </text>

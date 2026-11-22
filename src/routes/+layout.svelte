@@ -3,12 +3,9 @@
   import { onMount } from 'svelte';
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import { page } from '$app/state';
 
   let { children } = $props();
 
-  const isBlogPost = $derived(page.url.pathname.startsWith('/blog/'));
-  
   let isDark = $state(false);
 
   function toggleTheme() {
@@ -44,7 +41,8 @@
 </svelte:head>
 
 <div class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans antialiased transition-colors duration-300 min-h-screen w-full flex flex-col items-center">
-  
+  <a href="#main" class="skip-link fixed top-6 left-6 z-50 rounded-sm bg-background-light px-3 py-2 font-mono text-sm dark:bg-background-dark">Skip to content</a>
+
   <div class="fixed top-6 right-6 z-50">
     <button 
       aria-label="Toggle Dark Mode" 
@@ -59,13 +57,11 @@
     </button>
   </div>
 
-  <main class="w-full max-w-2xl px-6 py-8 md:py-12">
-    {#if !isBlogPost}
-      <Header />
-    {/if}
-
-    {@render children()}
-    
+  <div class="w-full max-w-2xl px-6 py-8 md:py-12">
+    <Header />
+    <main id="main" tabindex="-1">
+      {@render children()}
+    </main>
     <Footer />
-  </main>
+  </div>
 </div>

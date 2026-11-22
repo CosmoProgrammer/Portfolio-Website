@@ -85,6 +85,10 @@
 		background: #f3f4f6;
 	}
 
+	.collapsible-header:focus-visible {
+		outline-offset: -3px;
+	}
+
 	:global(.dark) .collapsible-header:hover {
 		background: #374151;
 	}

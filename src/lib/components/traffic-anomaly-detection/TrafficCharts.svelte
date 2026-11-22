@@ -215,10 +215,10 @@
           >
             <svg viewBox="0 0 {width} {height}" class="w-full h-full block pointer-events-none">
               
-              <g class="opacity-10 dark:opacity-20">
+              <g>
                 {#each yScaleTotal.ticks(5) as tick}
-                  <line x1={margin.left} x2={width - margin.right} y1={yScaleTotal(tick)} y2={yScaleTotal(tick)} stroke="currentColor" />
-                  <text x={margin.left - 10} y={yScaleTotal(tick)} dy="0.3em" text-anchor="end" class="text-[10px] font-mono fill-current">{tick}</text>
+                  <line x1={margin.left} x2={width - margin.right} y1={yScaleTotal(tick)} y2={yScaleTotal(tick)} stroke="currentColor" class="opacity-10 dark:opacity-20" />
+                  <text x={margin.left - 10} y={yScaleTotal(tick)} dy="0.3em" text-anchor="end" class="text-[10px] font-mono fill-subtext-light dark:fill-subtext-dark">{tick}</text>
                 {/each}
               </g>
 
@@ -231,7 +231,7 @@
               </g>
 
               <rect x={xScale(18)} width={xScale(22) - xScale(18)} y={margin.top} height={height - margin.bottom - margin.top} fill="blue" opacity="0.03" />
-              <text x={xScale(20)} y={margin.top + 20} text-anchor="middle" class="text-[10px] font-bold fill-blue-600 uppercase tracking-widest opacity-50">Game Window</text>
+              <text x={xScale(20)} y={margin.top + 20} text-anchor="middle" class="text-[10px] font-bold fill-blue-700 dark:fill-blue-300 uppercase tracking-widest">Game Window</text>
 
               {#if pathTotalBase}
                 <path d={pathTotalBase} fill="none" stroke="#a3a3a3" stroke-width="2" stroke-dasharray="4 4" />
@@ -317,10 +317,10 @@
           >
             <svg viewBox="0 0 {width} {height}" class="w-full h-full block pointer-events-none">
               
-              <g class="opacity-10 dark:opacity-20">
+              <g>
                 {#each yScaleZone.ticks(5) as tick}
-                  <line x1={margin.left} x2={width - margin.right} y1={yScaleZone(tick)} y2={yScaleZone(tick)} stroke="currentColor" />
-                  <text x={margin.left - 10} y={yScaleZone(tick)} dy="0.3em" text-anchor="end" class="text-[10px] font-mono fill-current">{tick}</text>
+                  <line x1={margin.left} x2={width - margin.right} y1={yScaleZone(tick)} y2={yScaleZone(tick)} stroke="currentColor" class="opacity-10 dark:opacity-20" />
+                  <text x={margin.left - 10} y={yScaleZone(tick)} dy="0.3em" text-anchor="end" class="text-[10px] font-mono fill-subtext-light dark:fill-subtext-dark">{tick}</text>
                 {/each}
               </g>
 
@@ -421,10 +421,10 @@
           >
             <svg viewBox="0 0 {width} {height}" class="w-full h-full block pointer-events-none">
               
-              <g class="opacity-10 dark:opacity-20">
+              <g>
                 {#each yScaleSubway.ticks(5) as tick}
-                  <line x1={margin.left} x2={width - margin.right} y1={yScaleSubway(tick)} y2={yScaleSubway(tick)} stroke="currentColor" />
-                  <text x={margin.left - 10} y={yScaleSubway(tick)} dy="0.3em" text-anchor="end" class="text-[10px] font-mono fill-current">{tick}</text>
+                  <line x1={margin.left} x2={width - margin.right} y1={yScaleSubway(tick)} y2={yScaleSubway(tick)} stroke="currentColor" class="opacity-10 dark:opacity-20" />
+                  <text x={margin.left - 10} y={yScaleSubway(tick)} dy="0.3em" text-anchor="end" class="text-[10px] font-mono fill-subtext-light dark:fill-subtext-dark">{tick}</text>
                 {/each}
               </g>
 
@@ -437,7 +437,7 @@
               </g>
 
               <rect x={xScale(18)} width={xScale(22) - xScale(18)} y={margin.top} height={height - margin.bottom - margin.top} fill="green" opacity="0.05" />
-              <text x={xScale(20)} y={margin.top + 20} text-anchor="middle" class="text-[10px] font-bold fill-emerald-600 uppercase tracking-widest opacity-50">Game Window</text>
+              <text x={xScale(20)} y={margin.top + 20} text-anchor="middle" class="text-[10px] font-bold fill-emerald-700 dark:fill-emerald-300 uppercase tracking-widest">Game Window</text>
 
               {#if pathSubwayBase}
                 <path d={pathSubwayBase} fill="none" stroke="#a3a3a3" stroke-width="2" stroke-dasharray="4 4" />

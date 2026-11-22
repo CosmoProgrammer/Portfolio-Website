@@ -1,8 +1,16 @@
 <script>
+	import { page } from '$app/stores';
+
 	export let title = '';
 	export let subtitle = '';
 	export let date = '';
 </script>
+
+<svelte:head>
+	<title>{title} · Anirudh M</title>
+	<meta name="description" content={subtitle} />
+	<link rel="canonical" href={'https://voidemerald.vercel.app' + $page.url.pathname} />
+</svelte:head>
 
 <article class="max-w-3xl mx-auto px-2 md:px-4 py-8 text-gray-700 dark:text-gray-300">
 	<header class="mb-12 pb-6 border-b border-gray-200 dark:border-gray-700">

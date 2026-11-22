@@ -1,271 +1,219 @@
 <script lang="ts">
-  interface Project {
-    title: string;
-    advisor: string;
-    tags: string[];
-    description: string;
-    link?: string;
-  }
+  import ContactLinks from '$lib/components/ContactLinks.svelte';
 
-  interface Experience {
+  interface Entry {
+    title: string;
+    location?: string;
     role: string;
-    company: string;
-    period: string;
-    description: string;
-    tags: string[];
+    period?: string;
+    description?: string;
+    tags?: string[];
+    href?: string;
   }
 
   const tagColor: Record<string, string> = {
-    'GNN':                'tag-amber',
-    'Self-supervised':    'tag-teal',
-    'Active':             'tag-red',
-    'Heterogeneous GNN':  'tag-amber',
-    'Spatio-temporal':    'tag-blue',
-    'Geospatial ML':      'tag-green',
-    'Medical Imaging':    'tag-red',
-    'Finance':            'tag-blue',
-    'Research':           'tag-gray',
-    'Web Development':    'tag-teal',
-    'Reinforcement Learning': 'tag-red',
-    'Transfer Learning': 'tag-purple',
+    'Reinforcement learning': 'tag-red',
+    'GNN': 'tag-amber',
+    'HPC': 'tag-blue',
+    'Scientific computing': 'tag-purple',
+    'Federated learning': 'tag-green',
+    'State-space models': 'tag-purple',
+    'Self-supervised': 'tag-teal',
+    'Networking': 'tag-blue',
+    'Systems': 'tag-gray',
+    'Web development': 'tag-teal',
+    'Heterogeneous GNN': 'tag-amber',
+    'Spatio-temporal': 'tag-blue',
+    'SvelteKit': 'tag-red',
+    'PocketBase': 'tag-green',
+    'Docker': 'tag-blue',
+    'Redis': 'tag-red',
+    'AWS S3': 'tag-amber',
   };
 
-  const projects: Project[] = [
+  const interests = ["Graph neural networks", "Geometric deep learning", "Multi-agent RL", "Training dynamics of deep RL", "Efficient ML systems"];
+
+  const sections: { heading: string; entries: Entry[] }[] = [
     {
-      title: "Urban Event Detection via Multimodal HeteroGNN",
-      advisor: "Independent Research",
-      tags: ["Heterogeneous GNN", "Spatio-temporal"],
-      description: "Heterogeneous GNN fusing NYC taxi flow and subway ridership to detect event-driven urban traffic anomalies around Barclays Center. Full ablation study across four model variants confirms that heterogeneous message passing over both node types achieves <strong>23% lower RMSE</strong> vs traffic-only baseline, <strong>100% recall</strong> on <strong>17 NBA game nights</strong>, and successful zero-shot detection of unscheduled ghost events.",
-      link: "/blog/traffic-anomaly-detection",
+      heading: 'Research',
+      entries: [
+        {
+          title: "BITS Pilani, Hyderabad",
+          role: "Undergraduate researcher with Prof. Paresh Saxena",
+          period: "Apr 2026 – present",
+          description: "Multi-agent deep RL for <strong>computation offloading</strong> in satellite-edge networks: why shared learners <strong>lose a policy they've already learnt</strong>, and how <strong>congestion information on a graph</strong> prevents it. This led to the AAMAS submission above (<strong>3,090 runs, 784K episodes</strong>).",
+          tags: ["Reinforcement learning", "GNN"],
+        },
+        {
+          title: "IIT Madras",
+          role: "IASc–INSA–NASI Summer Research Fellow with Prof. N. R. Vadlamani",
+          period: "Nov 2026 – present",
+          description: "Integrating <strong>ParaView Catalyst</strong> into the group's Fortran compressible-flow CFD solver, so images and derived fields come straight from the solver's memory instead of the raw and heavy snapshots (about 30 GB each at production scale). Inside the production GPU solver (pitching aerofoil, 2 MPI ranks on 2 GPUs, 10,000 steps), it writes about <strong>1,000× less data</strong> (6.02 GB → 5.6 MB) for a <strong>3.8% runtime cost</strong>.",
+          tags: ["HPC", "Scientific computing"],
+        },
+        {
+          title: "IISc Bengaluru (RBCCPS)",
+          role: "Research intern with Prof. Pandarasamy Arjunan",
+          period: "Jun – Aug 2026",
+          description: "Built a <strong>federated multi-task Mamba</strong> backbone (~830K parameters) over <strong>~1,300 buildings</strong>, doing anomaly detection and forecasting together. Sharing across tasks pulled the detector away from the centralised optimum (rank correlation 0.907), while per-task federated learning nearly recovered it (0.965). I traced this to a <strong>bias–variance trade-off rather than gradient conflict</strong> (the task gradients at the shared backbone were near-orthogonal), and wrote a closed-form model of partial parameter sharing, checked by Monte-Carlo simulation. Profiling showed the selective-scan step was launch-bound; a <strong>fused Triton kernel</strong> made each step about <strong>10× faster</strong> (200 → 22 ms) and a full federated run went from <strong>48 h to 3.3 h</strong>.",
+          tags: ["Federated learning", "State-space models"],
+        },
+        {
+          title: "BITS Pilani, Hyderabad",
+          role: "Undergraduate researcher with Prof. Chittaranjan Hota",
+          period: "Oct 2025 – Mar 2026",
+          description: "Graph models for <strong>multimodal physiological signals</strong> (EEG, ECG, EMG) from wireless body-area networks, with PhD student Shreea Bose. I built a <strong>prior graph over the channels from physiology</strong> (spectral, spatial, EOG–frontal and respiratory edges); the prior-graph model <strong>beat MLP and fully connected GAT baselines</strong> on the PhysioNet 2018 Challenge data. The work got a <strong>dedicated GPU allocation</strong> from the institute.",
+          tags: ["GNN", "Self-supervised"],
+        },
+      ],
     },
     {
-      title: "GNN-IL: Graph-Structured Decentralised Offloading in NTN-MEC Systems",
-      advisor: "Independent Research",
-      tags: ["GNN", "Reinforcement Learning", "Spatio-temporal"],
-      description: "Proposed GNN-IL: a bipartite weighted GraphSAGE encoder combined with a shared Dueling DQN, trained fully decentralised via parameter sharing across all agents. Achieves <strong>41.1% cost reduction</strong> over Independent Learning at <strong>M=30 UEs</strong> and outperforms Centralised Training Decentralised Execution (CTDE) by <strong>10.1%</strong> at <strong>M=10</strong> without a central controller at any stage. The gain is driven by gradient coupling through shared weights and graph structure, not richer observations alone.",
-      link: "https://github.com/CosmoProgrammer/GNN-IL-NTN-MEC",
+      heading: 'Industry',
+      entries: [
+        {
+          title: "Issquared Inc.",
+          location: " (Westlake Village, CA)",
+          role: "Systems engineering student consultant",
+          period: "Aug 2026 – present",
+          description: "Building the <strong>DPDK/VPP</strong> user-space fast path for a hybrid VyOS router with SAI-programmed ASIC offload. It reaches <strong>24.81 Mpps on one core</strong> with 64-byte packets: batching took vectors per call from 1.01 to 137, about 18× fewer clocks per packet. A per-node <strong>clock-accounting model</strong> I built predicts throughput <strong>within 1%</strong> and punt cost within 4.6%. I found VPP's fixed <strong>500K-session ceiling</strong> in its reflexive ACL path and measured the exception path at 12–19× the fast-path cost, which makes offload admission the main constraint. I also traced periodic packet loss to <strong>server-firmware interrupts</strong> stalling every core for about 137 µs twice a second, and absorbed it by resizing the NIC receive ring, bringing loss down to <strong>0.00006%</strong>.",
+          tags: ["Networking", "Systems"],
+        },
+        {
+          title: "Teradata",
+          role: "Incoming software engineering intern",
+          period: "Summer 2027",
+        },
+        {
+          title: "Walford Capitals LLP",
+          role: "Software developer",
+          period: "Mar – Jun 2025",
+          description: "Sole developer of a <strong>real-time trading dashboard</strong> streaming ~50 live instruments at <strong>800–1,000 updates/sec</strong> with about <strong>200 ms</strong> from feed to screen (WebSockets, event-driven, React + Deno, shipped with Docker).",
+          tags: ["Web development"],
+        },
+      ],
     },
     {
-      title: "Project WISE - Geospatial ML for Water Infrastructure Siting",
-      advisor: "Prof. Dipanjan Chakraborty · BITS Pilani",
-      tags: ["Geospatial ML", "Transfer Learning"],
-      description: "Two stage ML pipeline for optimal water infrastructure siting in Anantapur district under MGNREGA. Using six bands (slope, TWI, drainage density, LULC, rainfall, NDVI); district prioritisation via supervised ML, followed by intra-district siting optimisation. Currently applying transfer learning for geographic generalisation across diverse contexts.",
-    },
-    {
-      title: "Coronary Artery Segmentation for CFD Simulation",
-      advisor: "Prof. Manik Gupta · BITS Pilani",
-      tags: ["Medical Imaging"],
-      description: "Vascular segmentation with custom loss functions enforcing geometric and topological consistency in coronary artery structures, where standard cross-entropy and Dice-based objectives fail on thin tubular geometry. Implemented postprocessing methods to repair predicted masks and enforce vessel continuity. Outputs prepared for downstream computational fluid dynamics flow simulations, requiring boundary precision beyond what segmentation metrics typically capture. Working under PhD student Pranay Sharma.",
+      heading: 'Projects',
+      entries: [
+        {
+          title: "Urban event detection with heterogeneous GNNs",
+          role: "Independent project",
+          description: "A <strong>heterogeneous GNN</strong> that combines NYC taxi trips and subway ridership around Barclays Center to predict event-driven traffic surges. It has <strong>23% lower error</strong> than a traffic-only model (28% during events), catches <strong>all 17 NBA game nights</strong> in the test set about 80 minutes ahead, and also picks up <strong>unscheduled surges</strong> like concerts and New Year's Eve that it was never told about.",
+          tags: ["Heterogeneous GNN", "Spatio-temporal"],
+          href: "/blog/traffic-anomaly-detection",
+        },
+        {
+          title: "Arena",
+          role: "College fest web app",
+          period: "Feb – Mar 2025",
+          description: "The backend for the BITS Hyderabad fest app: <strong>300+ simultaneous WebSocket connections</strong> for live event updates, and a virtual-currency <strong>betting engine</strong> with odds pools and automatic payouts.",
+          tags: ["SvelteKit", "PocketBase", "Docker"],
+        },
+        {
+          title: "CRUxDrive",
+          role: "Group file storage",
+          period: "Nov – Dec 2024",
+          description: "A file-storage system for groups, built on <strong>VoiDB</strong>, my own JSON-backed metadata store with an in-memory sorted index. <strong>Redis caching over S3</strong>, OAuth2 + JWT login and <strong>per-file AES encryption</strong>.",
+          tags: ["Redis", "AWS S3"],
+        },
+      ],
     },
   ];
-
-  const experience: Experience[] = [
-    {
-      role: "Undergraduate Researcher",
-      company: "BITS Pilani, Hyderabad · Prof. Chittaranjan Hota",
-      period: "October 2025 – Present",
-      description: "Designing a self supervised foundation model for multimodal physiological time series (EEG, ECG, EMG, respiratory signals) using a heterogeneous graph with biologically grounded edge types. Architecture combines a 1D CNN ResNet node encoder with GraphMAE pretraining and scaled cosine error loss. Prior-graph supervised model outperformed MLP and fully-connected GAT baselines on PhysioNet 2018 Challenge Dataset, confirming biological structural inductive bias adds measurable signal. Work awarded dedicated GPU compute by the college. Collaborating with PhD student Shreea Bose.",
-      tags: ["GNN", "Self-supervised"],
-    },
-    {
-      role: "Developer",
-      company: "Walford Capitals",
-      period: "March 2025 – June 2025",
-      description: "Built a real-time trading bot dashboard processing live market feeds with sub-second latency using WebSockets and event-driven architecture. Full-stack React + Deno application, containerised with Docker Compose. Collaborated with analysts to define requirements and visualise live trading signals, equity charts, and key performance metrics.",
-      tags: ["Finance", "Web Development"],
-    },
-  ];
-
-  let activeTab: 'projects' | 'experience' = $state('projects');
-
-  function openTab(tab: 'projects' | 'experience') {
-    activeTab = tab;
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function openBackground() {
-    document.getElementById('background')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
 </script>
+
+<svelte:head>
+  <title>About · Anirudh M</title>
+  <meta name="description" content="Research, papers and projects of Anirudh M: multi-agent RL, graph neural networks and ML systems." />
+  <link rel="canonical" href="https://voidemerald.vercel.app/about" />
+</svelte:head>
 
 <section class="mb-16">
   <h1 class="font-display text-4xl md:text-5xl font-medium mb-8 leading-tight">
     About me.
   </h1>
   <div class="prose dark:prose-invert text-[0.95rem] md:text-[1rem] text-subtext-light dark:text-subtext-dark leading-relaxed font-light">
-    <p class="mb-4">
-      I'm a second-year CS undergrad at BITS Pilani, Hyderabad. I got into ML through the usual routes, but GNNs were different. ML directly on graphs, without flattening everything into a vector first. I hadn't seen anything like that before.
-    </p>
-    <p class="mb-4">
-      That led me to geometric deep learning, which is the broader version of the same idea: that the structure and symmetries in data should shape how we build models that learn from it, not get engineered away in preprocessing. I find that framing more interesting than most things in ML right now; it's less "here's a bigger model" and more "here's a better way to think about what a model should know."
-    </p>
-    <p class="mb-4">
-      Most of my work lives somewhere in that space. The application domain changes (sensor networks, urban systems, geospatial data) but the underlying question is usually the same.
-    </p>
+    <p class="mb-4">I'm a third-year CS undergrad at <strong>BITS Pilani, Hyderabad</strong>. I first got into Machine Learning in second year, but came across GNNs a bit later while trying to work with graphical data for a project.</p>
+    <p class="mb-4">That led me to <strong>geometric deep learning</strong>: the idea that the structure and symmetries in data should help the model, not get engineered away in preprocessing. It's less "here's a bigger model" and more (in my opinion) a better way to think about what a model should know or care about.</p>
+    <p class="mb-4">Right now most of my time goes into <strong>multi-agent RL</strong>. With <em>Prof. Paresh Saxena</em> I've been looking at shared deep Q-learners that learn a good offloading policy but then lose it, and at what stops that from happening. I also like working with systems; currently I'm building a <strong>packet-processing fast path</strong> for a router at <strong>Issquared</strong>, and putting <strong>in-situ visualisation</strong> into a CFD solver at <strong>IIT Madras</strong>.</p>
+    <p class="mb-4">Next summer I'll be at <strong>Teradata</strong> as a software engineering intern.</p>
   </div>
-
-  <div class="mt-6 flex flex-wrap items-center gap-2">
-    <span class="font-mono text-[10.5px] uppercase tracking-widest text-subtext-light/60 dark:text-subtext-dark/60 mr-2">Selected work</span>
-    <button type="button" onclick={() => openTab('projects')} class="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 px-3 py-1.5 text-sm text-subtext-light dark:text-subtext-dark transition-colors hover:border-black/20 dark:hover:border-white/20 hover:text-text-light dark:hover:text-text-dark">
-      <span class="font-display text-sm">Projects</span>
-      <span class="font-mono text-[10px] uppercase tracking-widest text-subtext-light/50 dark:text-subtext-dark/50">04</span>
-    </button>
-    <button type="button" onclick={() => openTab('experience')} class="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 px-3 py-1.5 text-sm text-subtext-light dark:text-subtext-dark transition-colors hover:border-black/20 dark:hover:border-white/20 hover:text-text-light dark:hover:text-text-dark">
-      <span class="font-display text-sm">Experience</span>
-      <span class="font-mono text-[10px] uppercase tracking-widest text-subtext-light/50 dark:text-subtext-dark/50">02</span>
-    </button>
-    <button type="button" onclick={openBackground} class="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 px-3 py-1.5 text-sm text-subtext-light dark:text-subtext-dark transition-colors hover:border-black/20 dark:hover:border-white/20 hover:text-text-light dark:hover:text-text-dark">
-      <span class="font-display text-sm">Background</span>
-      <span class="font-mono text-[10px] uppercase tracking-widest text-subtext-light/50 dark:text-subtext-dark/50">04</span>
-    </button>
-  </div>
-</section>
-
-<section class="mb-16">
-  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-4">Research Interests</h2>
-  <div class="flex flex-wrap gap-2">
-    {#each ['Graph Neural Networks', 'Geometric Deep Learning', 'Self-Supervised Learning', 'Representation Learning', 'Spatio-temporal Modelling', 'Foundation Models for Scientific Data'] as interest}
-      <span class="font-mono text-xs px-2.5 py-1 rounded-sm border
-        text-subtext-light/70 dark:text-subtext-dark/70
-        border-black/10 dark:border-white/10">
+  <div class="mt-6 flex flex-wrap gap-2">
+    {#each interests as interest}
+      <span class="font-mono text-xs px-2.5 py-1 rounded-sm border text-subtext-light dark:text-subtext-dark border-black/10 dark:border-white/10">
         {interest}
       </span>
     {/each}
   </div>
 </section>
 
-<section id="projects" class="mb-16">
-  <!-- Tab switcher -->
-  <div class="flex gap-6 mb-6 border-b border-black/5 dark:border-white/5">
-    <button
-      class="font-mono text-xs uppercase tracking-widest pb-3 border-b-[1.5px] transition-colors duration-150 cursor-pointer bg-transparent
-        {activeTab === 'projects'
-          ? 'text-text-light dark:text-text-dark border-text-light dark:border-text-dark'
-          : 'text-subtext-light/60 dark:text-subtext-dark/60 border-transparent hover:text-subtext-light dark:hover:text-subtext-dark'}"
-      onclick={() => activeTab = 'projects'}
-    >
-      Projects
-    </button>
-    <button
-      class="font-mono text-xs uppercase tracking-widest pb-3 border-b-[1.5px] transition-colors duration-150 cursor-pointer bg-transparent
-        {activeTab === 'experience'
-          ? 'text-text-light dark:text-text-dark border-text-light dark:border-text-dark'
-          : 'text-subtext-light/60 dark:text-subtext-dark/60 border-transparent hover:text-subtext-light dark:hover:text-subtext-dark'}"
-      onclick={() => activeTab = 'experience'}
-    >
-      Experience
-    </button>
-  </div>
+<section class="mb-16">
+  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Education</h2>
+  <article class="border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-5 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
+    <p class="text-[0.95rem] leading-snug"><strong>BITS Pilani, Hyderabad Campus</strong> · BE Computer Science · <strong>2024 – 2028</strong> (expected) · CGPA <strong>8.66</strong></p>
+  </article>
+</section>
 
-  <!-- Projects pane -->
-  {#if activeTab === 'projects'}
+<section class="mb-16">
+  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Paper</h2>
+  <article class="border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-5 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
+    <p class="font-mono text-xs text-subtext-light dark:text-subtext-dark mb-2"><strong>Under review · AAMAS 2027</strong></p>
+    <p class="text-sm text-subtext-light dark:text-subtext-dark mb-1"><strong>Anirudh M</strong>, Chandrasekhar V, Paresh Saxena</p>
+    <h3 class="font-display text-lg font-medium leading-snug mb-3"><em>Multi-agent deep RL for computation offloading in satellite-edge networks.</em></h3>
+    <p class="text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">Parameter-shared deep Q-learners learn a good offloading policy in all 110 runs, then <strong>lose it in 52.7%</strong> of them, and 44.5% end up costlier than processing every task locally. A <strong>GNN learner whose server nodes carry congestion information</strong> has <strong>no bad endpoints in 110 runs</strong> and cuts latency and energy cost by <strong>29.7%</strong>. With the architecture and weights held fixed, adding congestion information alone takes bad endpoints from 72.5% to 7.5% (40 paired runs).</p>
+  </article>
+</section>
+
+{#each sections as section}
+  <section class="mb-16">
+    <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">{section.heading}</h2>
     <div class="space-y-4">
-      {#each projects as project}
-        <article class="group border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-5 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
-          {#if project.link}
-            <a href={project.link} class="block">
-              <h3 class="font-display text-lg font-medium leading-snug mb-1 group-hover:text-subtext-light dark:group-hover:text-subtext-dark transition-colors">
-                {project.title}
-              </h3>
+      {#each section.entries as entry}
+        <article class="border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-5 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
+          <div>
+            <h3 class="inline font-display text-lg leading-snug"><strong>{entry.title}</strong>{entry.location ?? ''}</h3>
+            <p class="inline font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark"> · <em>{entry.role}</em>{#if entry.period} · <strong>{entry.period}</strong>{/if}</p>
+          </div>
 
-              <p class="font-mono text-[10.5px] text-subtext-light/60 dark:text-subtext-dark/60 mb-3">{project.advisor}</p>
+          {#if entry.description}
+            <p class="mt-3 text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">{@html entry.description}</p>
+          {/if}
 
-              <div class="flex flex-wrap gap-1.5 mb-3">
-                {#each project.tags as tag}
-                  <span class="font-mono text-[10.5px] px-2 py-0.5 rounded-sm border {tagColor[tag] ?? 'tag-gray'}">
-                    {tag}
-                  </span>
-                {/each}
-              </div>
-
-              <p class="text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">
-                {@html project.description}
-              </p>
-
-              <span class="inline-flex items-center gap-1 mt-3 font-mono text-[10.5px] text-subtext-light/50 dark:text-subtext-dark/50">
-                Read writeup
-                <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M1 9L9 1M9 1H3M9 1V7"/>
-                </svg>
-              </span>
-            </a>
-          {:else}
-            <h3 class="font-display text-lg font-medium leading-snug mb-1">
-              {project.title}
-            </h3>
-
-            <p class="font-mono text-[10.5px] text-subtext-light/60 dark:text-subtext-dark/60 mb-3">{project.advisor}</p>
-
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              {#each project.tags as tag}
-                <span class="font-mono text-[10.5px] px-2 py-0.5 rounded-sm border {tagColor[tag] ?? 'tag-gray'}">
+          {#if entry.tags?.length}
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              {#each entry.tags as tag}
+                <span class="font-mono text-[10.5px] px-2 py-0.5 rounded-sm border {tagColor[tag]}">
                   {tag}
                 </span>
               {/each}
             </div>
+          {/if}
 
-            <p class="text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">
-              {@html project.description}
-            </p>
+          {#if entry.href}
+            <a href={entry.href} class="hover-underline inline-flex items-center gap-1 mt-3 font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark hover:text-text-light dark:hover:text-text-dark transition-colors">
+              Read the write-up
+              <svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 9L9 1M9 1H3M9 1V7" />
+              </svg>
+            </a>
           {/if}
         </article>
       {/each}
     </div>
+  </section>
+{/each}
 
-  <!-- Experience pane -->
-  {:else}
-    <div id="experience" class="space-y-4">
-      {#each experience as job}
-        <article class="border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-5 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
-          <div class="flex justify-between items-start gap-4 mb-1">
-            <h3 class="font-display text-lg font-medium leading-snug">{job.role}</h3>
-            <span class="font-mono text-[10.5px] text-subtext-light/60 dark:text-subtext-dark/60 whitespace-nowrap mt-1">{job.period}</span>
-          </div>
-
-          <p class="font-mono text-[10.5px] text-subtext-light/60 dark:text-subtext-dark/60 mb-3">{job.company}</p>
-
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            {#each job.tags as tag}
-              <span class="font-mono text-[10.5px] px-2 py-0.5 rounded-sm border {tagColor[tag] ?? 'tag-gray'}">
-                {tag}
-              </span>
-            {/each}
-          </div>
-
-          <p class="text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">{@html job.description}</p>
-        </article>
-      {/each}
-    </div>
-  {/if}
+<section class="mb-16">
+  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Honours</h2>
+  <ul class="space-y-2 text-sm text-subtext-light dark:text-subtext-dark" role="list">
+    <li><strong>IASc–INSA–NASI Summer Research Fellowship</strong>, 2026 (placed at IIT Madras)</li>
+    <li><strong>IIIT Bangalore SRIP</strong>, 2026: selected, declined for IISc</li>
+  </ul>
 </section>
 
-<section id="background" class="mb-24 scroll-mt-24">
-  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Background</h2>
-  <div class="grid gap-3 md:grid-cols-2">
-    <article class="group border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-4 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px md:col-span-2">
-      <div class="flex justify-between items-baseline gap-4">
-        <span class="text-[0.95rem] leading-snug">BITS Pilani Hyderabad, B.E. Computer Science</span>
-        <span class="font-mono text-[10.5px] text-subtext-light/70 dark:text-subtext-dark/70 text-right shrink-0">CGPA 8.60 · 2024–Present</span>
-      </div>
-    </article>
-    <article class="group border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-4 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
-      <div class="flex justify-between items-baseline gap-4">
-        <span class="text-[0.95rem] leading-snug">JEE Mains</span>
-        <span class="font-mono text-[10.5px] text-subtext-light/70 dark:text-subtext-dark/70 text-right shrink-0">98.6 percentile</span>
-      </div>
-    </article>
-    <article class="group border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-4 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
-      <div class="flex justify-between items-baseline gap-4">
-        <span class="text-[0.95rem] leading-snug">Class 12 · CBSE</span>
-        <span class="font-mono text-[10.5px] text-subtext-light/70 dark:text-subtext-dark/70 text-right shrink-0">93.6%</span>
-      </div>
-    </article>
-    <article class="group border border-black/[0.07] dark:border-white/[0.07] rounded-sm p-4 transition-all duration-150 hover:border-black/15 dark:hover:border-white/15 hover:-translate-y-px">
-      <div class="flex justify-between items-baseline gap-4">
-        <span class="text-[0.95rem] leading-snug">Class 10 · CBSE</span>
-        <span class="font-mono text-[10.5px] text-subtext-light/70 dark:text-subtext-dark/70 text-right shrink-0">98.2%</span>
-      </div>
-    </article>
+<section class="mb-24">
+  <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-6">Contact</h2>
+  <div class="text-sm font-mono text-subtext-light dark:text-subtext-dark">
+    <ContactLinks />
   </div>
 </section>
 

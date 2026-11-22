@@ -36,6 +36,12 @@
 
 </script>
 
+<svelte:head>
+  <title>Blog · Anirudh M</title>
+  <meta name="description" content="Write-ups on graph ML projects." />
+  <link rel="canonical" href="https://voidemerald.vercel.app/blog" />
+</svelte:head>
+
 <section class="mb-20">
   <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-8">Latest Writing</h2>
   <div class="space-y-10">
@@ -48,7 +54,7 @@
           <p class="text-subtext-light dark:text-subtext-dark mb-3 line-clamp-2">
             {article.excerpt}
           </p>
-          <div class="flex items-center gap-3 text-xs font-mono text-subtext-light/60 dark:text-subtext-dark/60">
+          <div class="flex items-center gap-3 text-xs font-mono text-subtext-light dark:text-subtext-dark">
             <span>{article.date}</span>
             <span>•</span>
             <span>{article.readTime}</span>
@@ -58,7 +64,7 @@
     {/each}
 
     {#if articles.length === 0}
-      <p class="text-subtext-light/50 italic text-sm">No articles found yet.</p>
+      <p class="text-subtext-light dark:text-subtext-dark italic text-sm">No articles found yet.</p>
     {/if}
   </div>
 

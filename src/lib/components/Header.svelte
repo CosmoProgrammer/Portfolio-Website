@@ -9,10 +9,9 @@
     </a>
   </div>
   <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-mono text-subtext-light dark:text-subtext-dark">
+    <a class="hover-underline hover:text-text-light dark:hover:text-text-dark transition-colors" href="/">Home</a>
     <a class="hover-underline hover:text-text-light dark:hover:text-text-dark transition-colors" href="/about">About</a>
-    <a class="hover-underline hover:text-text-light dark:hover:text-text-dark transition-colors" href="/blog">Writing</a>
-    <a class="hover-underline hover:text-text-light dark:hover:text-text-dark transition-colors" href="/projects">Projects</a>
-    <a class="hover-underline hover:text-text-light dark:hover:text-text-dark transition-colors" href="/randombits">RandomBits</a>
-    <a class="hover-underline hover:text-text-light dark:hover:text-text-dark transition-colors" href="/contact">Contact</a>
+    <a class="hover-underline hover:text-text-light dark:hover:text-text-dark transition-colors" href="/blog">Blog</a>
+    <a class="hover-underline hover:text-text-light dark:hover:text-text-dark transition-colors" href="/AnirudhM_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
   </nav>
 </header>

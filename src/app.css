@@ -72,6 +72,19 @@ body {
   @apply bg-background-dark text-text-dark;
 }
 
+:is(a, button):focus-visible {
+  outline: 2px solid var(--color-text-light);
+  outline-offset: 3px;
+}
+
+:root.dark :is(a, button):focus-visible {
+  outline-color: var(--color-text-dark);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
 .material-icons {
   font-family: 'Material Icons';
   font-weight: normal;
