@@ -5,6 +5,7 @@
     role: string;
     period?: string;
     description?: string;
+    bullets?: string[];
     tags?: string[];
     href?: string;
   }
@@ -47,28 +48,28 @@
           title: "BITS Pilani, Hyderabad",
           role: "Undergraduate researcher with Prof. Paresh Saxena",
           period: "Apr 2026 – present",
-          description: "Multi-agent deep RL for <strong>computation offloading</strong> in satellite-edge networks: why shared learners <strong>lose a policy they've already learnt</strong>, and how <strong>congestion information on a graph</strong> prevents it. This led to the AAMAS submission above (<strong>3,090 runs, 784K episodes</strong>).",
+          bullets: ["Multi-agent deep RL for <strong>computation offloading</strong> in satellite-edge networks: why shared learners <strong>lose a policy they've already learnt</strong>, and how <strong>congestion information on a graph</strong> prevents it.", "This led to the AAMAS submission above (<strong>3,090 runs, 784K episodes</strong>)."],
           tags: ["Reinforcement learning", "GNN"],
         },
         {
           title: "IIT Madras",
           role: "IASc–INSA–NASI Summer Research Fellow with Prof. N. R. Vadlamani",
           period: "Nov 2026 – present",
-          description: "Integrating <strong>ParaView Catalyst</strong> into the group's Fortran compressible-flow CFD solver, so images and derived fields come straight from the solver's memory instead of the raw and heavy snapshots (about 30 GB each at production scale). Inside the production GPU solver (pitching aerofoil, 2 MPI ranks on 2 GPUs, 10,000 steps), it writes about <strong>1,000× less data</strong> (6.02 GB → 5.6 MB) for a <strong>3.8% runtime cost</strong>.",
+          bullets: ["Integrating <strong>ParaView Catalyst</strong> into the group's Fortran compressible-flow CFD solver, so images and derived fields come straight from the solver's memory instead of the raw and heavy snapshots (about 30 GB each at production scale).", "Inside the production GPU solver (pitching aerofoil, 2 MPI ranks on 2 GPUs, 10,000 steps), it writes about <strong>1,000× less data</strong> (6.02 GB → 5.6 MB) for a <strong>3.8% runtime cost</strong>."],
           tags: ["HPC", "Scientific computing"],
         },
         {
           title: "IISc Bengaluru (RBCCPS)",
           role: "Research intern with Prof. Pandarasamy Arjunan",
           period: "Jun – Aug 2026",
-          description: "Built a <strong>federated multi-task Mamba</strong> backbone (~830K parameters) over <strong>~1,300 buildings</strong>, doing anomaly detection and forecasting together. Sharing across tasks pulled the detector away from the centralised optimum (rank correlation 0.907), while per-task federated learning nearly recovered it (0.965). I traced this to a <strong>bias–variance trade-off rather than gradient conflict</strong> (the task gradients at the shared backbone were near-orthogonal), and wrote a closed-form model of partial parameter sharing, checked by Monte-Carlo simulation. Profiling showed the selective-scan step was launch-bound; a <strong>fused Triton kernel</strong> made each step about <strong>10× faster</strong> (200 → 22 ms) and a full federated run went from <strong>48 h to 3.3 h</strong>.",
+          bullets: ["Built a <strong>federated multi-task Mamba</strong> backbone (~830K parameters) over <strong>~1,300 buildings</strong>, doing anomaly detection and forecasting together.", "Sharing across tasks pulled the detector away from the centralised optimum (rank correlation 0.907), while per-task federated learning nearly recovered it (0.965).", "Traced this to a <strong>bias–variance trade-off rather than gradient conflict</strong> (the task gradients at the shared backbone were near-orthogonal), and wrote a closed-form model of partial parameter sharing, checked by Monte-Carlo simulation.", "Profiling showed the selective-scan step was launch-bound; a <strong>fused Triton kernel</strong> made each step about <strong>10× faster</strong> (200 → 22 ms) and a full federated run went from <strong>48 h to 3.3 h</strong>."],
           tags: ["Federated learning", "State-space models"],
         },
         {
           title: "BITS Pilani, Hyderabad",
           role: "Undergraduate researcher with Prof. Chittaranjan Hota",
           period: "Oct 2025 – Mar 2026",
-          description: "Graph models for <strong>multimodal physiological signals</strong> (EEG, ECG, EMG) from wireless body-area networks, with PhD student Shreea Bose. I built a <strong>prior graph over the channels from physiology</strong> (spectral, spatial, EOG–frontal and respiratory edges); the prior-graph model <strong>beat MLP and fully connected GAT baselines</strong> on the PhysioNet 2018 Challenge data. The work got a <strong>dedicated GPU allocation</strong> from the institute.",
+          bullets: ["Graph models for <strong>multimodal physiological signals</strong> (EEG, ECG, EMG) from wireless body-area networks, with PhD student Shreea Bose.", "Built a <strong>prior graph over the channels from physiology</strong> (spectral, spatial, EOG–frontal and respiratory edges); the prior-graph model <strong>beat MLP and fully connected GAT baselines</strong> on the PhysioNet 2018 Challenge data.", "The work got a <strong>dedicated GPU allocation</strong> from the institute."],
           tags: ["GNN", "Self-supervised"],
         },
       ],
@@ -81,7 +82,7 @@
           location: " (Westlake Village, CA)",
           role: "Systems engineering student consultant",
           period: "Aug 2026 – present",
-          description: "Building the <strong>DPDK/VPP</strong> user-space fast path for a hybrid VyOS router with SAI-programmed ASIC offload. It reaches <strong>24.81 Mpps on one core</strong> with 64-byte packets: batching took vectors per call from 1.01 to 137, about 18× fewer clocks per packet. A per-node <strong>clock-accounting model</strong> I built predicts throughput <strong>within 1%</strong> and punt cost within 4.6%. I found VPP's fixed <strong>500K-session ceiling</strong> in its reflexive ACL path and measured the exception path at 12–19× the fast-path cost, which makes offload admission the main constraint. I also traced periodic packet loss to <strong>server-firmware interrupts</strong> stalling every core for about 137 µs twice a second, and absorbed it by resizing the NIC receive ring, bringing loss down to <strong>0.00006%</strong>.",
+          bullets: ["Building the <strong>DPDK/VPP</strong> user-space fast path for a hybrid VyOS router with SAI-programmed ASIC offload.", "Reaches <strong>24.81 Mpps on one core</strong> with 64-byte packets: batching took vectors per call from 1.01 to 137, about 18× fewer clocks per packet.", "A per-node <strong>clock-accounting model</strong> I built predicts throughput <strong>within 1%</strong> and punt cost within 4.6%.", "Found VPP's fixed <strong>500K-session ceiling</strong> in its reflexive ACL path, and measured the exception path at 12–19× the fast-path cost, which makes offload admission the main constraint.", "Traced periodic packet loss to <strong>server-firmware interrupts</strong> stalling every core for about 137 µs twice a second, and absorbed it by resizing the NIC receive ring, bringing loss down to <strong>0.00006%</strong>."],
           tags: ["Networking", "Systems"],
         },
         {
@@ -104,7 +105,7 @@
         {
           title: "Urban event detection with heterogeneous GNNs",
           role: "Independent project",
-          description: "A <strong>heterogeneous GNN</strong> that combines NYC taxi trips and subway ridership around Barclays Center to predict event-driven traffic surges. It has <strong>23% lower error</strong> than a traffic-only model (28% during events), catches <strong>all 17 NBA game nights</strong> in the test set about 80 minutes ahead, and also picks up <strong>unscheduled surges</strong> like concerts and New Year's Eve that it was never told about.",
+          bullets: ["A <strong>heterogeneous GNN</strong> that combines NYC taxi trips and subway ridership around Barclays Center to predict event-driven traffic surges.", "<strong>23% lower error</strong> than a traffic-only model (28% during events), and catches <strong>all 17 NBA game nights</strong> in the test set about 80 minutes ahead.", "Also picks up <strong>unscheduled surges</strong> like concerts and New Year's Eve that it was never told about."],
           tags: ["Heterogeneous GNN", "Spatio-temporal"],
           href: "/blog/traffic-anomaly-detection",
         },
@@ -208,7 +209,11 @@
       <span class="tag tag-red">Reinforcement learning</span>
       <span class="tag tag-amber">GNN</span>
     </div>
-    <p class="emph text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">Parameter-shared deep Q-learners learn a good offloading policy in all 110 runs, then <strong>lose it in 52.7%</strong> of them, and 44.5% end up costlier than processing every task locally. A <strong>GNN learner whose server nodes carry congestion information</strong> has <strong>no bad endpoints in 110 runs</strong> and cuts latency and energy cost by <strong>29.7%</strong>. With the architecture and weights held fixed, adding congestion information alone takes bad endpoints from 72.5% to 7.5% (40 paired runs).</p>
+    <ul class="emph points text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">
+      <li>Parameter-shared deep Q-learners learn a good offloading policy in all 110 runs, then <strong>lose it in 52.7%</strong> of them; 44.5% end up costlier than processing every task locally.</li>
+      <li>A <strong>GNN learner whose server nodes carry congestion information</strong> has <strong>no bad endpoints in 110 runs</strong> and cuts latency and energy cost by <strong>29.7%</strong>.</li>
+      <li>With the architecture and weights held fixed, adding congestion information alone takes bad endpoints from <strong>72.5% to 7.5%</strong> (40 paired runs).</li>
+    </ul>
   </article>
 </section>
 
@@ -252,6 +257,7 @@
                   </div>
                 {/if}
                 {#if entry.description}<p class="emph text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">{@html entry.description}</p>{/if}
+                {#if entry.bullets}<ul class="emph points text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">{#each entry.bullets as b}<li>{@html b}</li>{/each}</ul>{/if}
                 <span class="inline-flex items-center gap-1 mt-3 font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark">
                   Read the write-up
                   <svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 9L9 1M9 1H3M9 1V7" /></svg>
@@ -262,13 +268,14 @@
                 <h3 class="font-display text-lg font-medium leading-snug">{entry.title}</h3>
                 {#if entry.period}<span class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark whitespace-nowrap mt-1">{entry.period}</span>{/if}
               </div>
-              <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark {entry.description || entry.tags?.length ? 'mb-3' : ''}"><em>{entry.role}</em>{#if entry.location} · {entry.location.replace(/[()]/g, '').trim()}{/if}</p>
+              <p class="font-mono text-[10.5px] text-subtext-light dark:text-subtext-dark {entry.description || entry.bullets || entry.tags?.length ? 'mb-3' : ''}"><em>{entry.role}</em>{#if entry.location} · {entry.location.replace(/[()]/g, '').trim()}{/if}</p>
               {#if entry.tags?.length}
                 <div class="flex flex-wrap gap-1.5 mb-3">
                   {#each entry.tags as tag}<span class="tag {tagColor[tag] ?? 'tag-gray'}">{tag}</span>{/each}
                 </div>
               {/if}
               {#if entry.description}<p class="emph text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">{@html entry.description}</p>{/if}
+                {#if entry.bullets}<ul class="emph points text-sm text-subtext-light dark:text-subtext-dark leading-relaxed">{#each entry.bullets as b}<li>{@html b}</li>{/each}</ul>{/if}
             {/if}
           </article>
         {/each}
@@ -302,6 +309,13 @@
 </section>
 
 <style>
+  .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+  .points li { position: relative; padding-left: 1rem; }
+  .points li::before {
+    content: ''; position: absolute; left: 0.15rem; top: 0.68em;
+    width: 0.3rem; height: 1px; background: currentColor; opacity: 0.6;
+  }
+
   .card {
     display: block;
     border: 1px solid rgb(0 0 0 / 0.07);

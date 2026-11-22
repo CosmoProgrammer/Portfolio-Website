@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArticleCard from '$lib/components/ArticleCard.svelte';
   interface Frontmatter {
     title: string;
     subtitle?: string;
@@ -44,23 +45,9 @@
 
 <section class="mb-20">
   <h2 class="font-mono text-xs uppercase tracking-widest text-subtext-light dark:text-subtext-dark mb-8">Latest Writing</h2>
-  <div class="space-y-10">
+  <div class="space-y-4">
     {#each articles as article}
-      <article class="group cursor-pointer">
-        <a class="block" href={article.url}>
-          <h3 class="font-display text-xl font-medium mb-2 group-hover:text-subtext-light dark:group-hover:text-subtext-dark transition-colors">
-            {article.title}
-          </h3>
-          <p class="text-subtext-light dark:text-subtext-dark mb-3 line-clamp-2">
-            {article.excerpt}
-          </p>
-          <div class="flex items-center gap-3 text-xs font-mono text-subtext-light dark:text-subtext-dark">
-            <span>{article.date}</span>
-            <span>•</span>
-            <span>{article.readTime}</span>
-          </div>
-        </a>
-      </article>
+      <ArticleCard {...article} />
     {/each}
 
     {#if articles.length === 0}

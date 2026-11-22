@@ -4,7 +4,9 @@
       <img 
         alt="Anirudh M" 
         class="w-16 h-16 rounded-full object-cover shadow-sm grayscale group-hover:grayscale-0 transition-all duration-500" 
-        src="https://ui-avatars.com/api/?name=Anirudh+M&background=18181b&color=fff" 
+        src="/avatar.jpg"
+        width="64"
+        height="64" 
       />
     </a>
   </div>
